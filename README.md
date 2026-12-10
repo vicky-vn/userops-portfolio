@@ -1,6 +1,6 @@
 # Vignesh Natarajan · AI UserOps portfolio
 
-React, TypeScript, and Vite portfolio with a 3D Portfolio Guide for Skills, Experience, and Resume.
+React, TypeScript, and Vite portfolio with an interactive professional experience timeline.
 
 ## Run locally
 
@@ -18,8 +18,9 @@ npm run preview
 
 ## Update the profile
 
-Edit [`src/data/portfolio.ts`](src/data/portfolio.ts). The guide reads from the same data as the page.
+Edit [`src/data/portfolio.ts`](src/data/portfolio.ts). The experience timeline reads from the `experience` array.
 
+- Put a profile photo in `public/` and set `profilePicture.file` to its path relative to that folder, such as `profile.jpg`. Set `profilePicture.alt` if the photo needs a different description. Use `name.nickname` to change the opening name in the About greeting.
 - Add experience, education, certifications, hackathons, or projects to the matching array. Each entry needs a unique `id` and `title`. Add an organization, period, description, highlights, tags, or links as needed.
 - Add specific tools to a skill group’s `tools` array.
 - Put a resume PDF in `public/` and set `resume.file` to its path relative to that folder, such as `resume.pdf`.

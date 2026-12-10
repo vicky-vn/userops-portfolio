@@ -4,7 +4,7 @@ import { App } from './App'
 import { fullName, portfolio } from './data/portfolio'
 import './styles.css'
 
-document.title = `${fullName} | ${portfolio.role}`
+document.title = `${fullName} | ${portfolio.roles.join(' · ')}`
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

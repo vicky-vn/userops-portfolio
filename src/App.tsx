@@ -1,20 +1,24 @@
 import {
-  Building2,
+  Cloud,
+  CodeXml,
+  Database,
   Download,
   FileText,
   Layers3,
   Mail,
   Menu,
+  Plug2,
   ScanSearch,
-  Workflow,
   X,
 } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import type { ReactNode } from 'react'
-import { fullName, portfolio, resumeUrl } from './data/portfolio'
+import { AboutContent } from './AboutContent'
+import { fullName, initials, portfolio, resumeUrl } from './data/portfolio'
 import type { PortfolioEntry } from './data/portfolio'
-import { PortfolioGuide } from './PortfolioGuide'
+import { Hero } from './Hero'
+import { ProfessionalExperience } from './ProfessionalExperience'
 
 const navigation = [
   { id: 'about', label: 'About' },
@@ -29,16 +33,22 @@ const navigation = [
 ]
 
 const skillIcons: Record<string, LucideIcon> = {
-  'ai-troubleshooting': ScanSearch,
-  'enterprise-support': Building2,
-  'escalation-coordination': Workflow,
+  'languages-frameworks': CodeXml,
+  'apis-integrations': Plug2,
+  'databases-data-engineering': Database,
+  'cloud-devops': Cloud,
+  'diagnostics-support': ScanSearch,
 }
 
-const initials = [portfolio.name.first, portfolio.name.last].map((part) => part[0] ?? '').join('')
+function subscribeToLocation(listener: () => void) {
+  window.addEventListener('hashchange', listener)
+  return () => window.removeEventListener('hashchange', listener)
+}
 
 function Header() {
   const [menuOpen, setMenuOpen] = useState(false)
   const menuButton = useRef<HTMLButtonElement>(null)
+  const sectionId = useSyncExternalStore(subscribeToLocation, () => window.location.hash.slice(1), () => '')
 
   return (
     <header
@@ -74,7 +84,12 @@ function Header() {
           <ul>
             {navigation.map(({ id, label }) => (
               <li key={id}>
-                <a className={id === 'resume' ? 'nav-resume' : undefined} href={`#${id}`} onClick={() => setMenuOpen(false)}>
+                <a
+                  className={id === 'resume' ? 'nav-resume' : undefined}
+                  href={`#${id}`}
+                  aria-current={id === sectionId ? 'location' : undefined}
+                  onClick={() => setMenuOpen(false)}
+                >
                   {label}
                 </a>
               </li>
@@ -128,39 +143,20 @@ function Entries({ entries, empty }: { entries: PortfolioEntry[]; empty: string 
 }
 
 export function App() {
+  useEffect(() => {
+    document.getElementById(window.location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' })
+  }, [])
+
   return (
     <>
       <a className="skip-link" href="#main-content">Skip to content</a>
       <Header />
       <main id="main-content" tabIndex={-1}>
-        <section className="hero" id="top" aria-labelledby="hero-title" tabIndex={-1}>
-          <div className="hero-grid" aria-hidden="true" />
-          <div className="hero-cards" aria-hidden="true"><span /><span /><span /></div>
-          <div className="shell hero-inner">
-            <div className="hero-copy">
-              <p className="hero-role">{portfolio.role}</p>
-              <h1 id="hero-title">
-                <span>{portfolio.name.first}</span>{' '}<span>{portfolio.name.last}</span>
-              </h1>
-              <p className="hero-headline">{portfolio.headline}</p>
-              <div className="actions hero-actions">
-                <a className="button button-primary" href="#experience">View experience</a>
-                <a className="button button-secondary" href="#resume">
-                  <FileText size={17} aria-hidden="true" /> View resume
-                </a>
-              </div>
-            </div>
-            <PortfolioGuide />
-          </div>
-        </section>
+        <Hero />
 
         <div className="shell content">
           <Section id="about" title="About">
-            <div className="about-copy">
-              {portfolio.about.length
-                ? portfolio.about.map((paragraph) => <p key={paragraph}>{paragraph}</p>)
-                : <p className="empty-state">About details coming soon.</p>}
-            </div>
+            <AboutContent />
           </Section>
 
           <Section id="technical-skills" title="Technical Skills">
@@ -184,8 +180,8 @@ export function App() {
             </ul>
           </Section>
 
-          <Section id="experience" title="Experience">
-            <Entries entries={portfolio.experience} empty="Experience details coming soon." />
+          <Section id="experience" title="Professional Experience">
+            <ProfessionalExperience entries={portfolio.experience} />
           </Section>
 
           <Section id="education" title="Education">
