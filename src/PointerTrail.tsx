@@ -1,7 +1,8 @@
 import { useEffect, useRef } from 'react'
 
-const sparkCount = 12
+const sparkCount = 36
 const sparkColors = ['#785ecc', '#008c98', '#b67524']
+const touchColors = ['#9661ff', '#00afbc', '#ffa947']
 
 export function PointerTrail() {
   const layer = useRef<HTMLDivElement>(null)
@@ -16,38 +17,50 @@ export function PointerTrail() {
     let lastX = 0
     let lastY = 0
 
-    function emit(x: number, y: number) {
-      if (document.hidden) return
-      const now = performance.now()
-      const dx = x - lastX
-      const dy = y - lastY
-      if (now - lastTime < 30 || (now - lastTime < 400 && Math.hypot(dx, dy) < 8)) return
+    function sparkAt(x: number, y: number, dx: number, dy: number, touch: boolean) {
       const spark = surface?.children[next % sparkCount] as HTMLElement | undefined
       if (!spark?.animate) return
       spark.getAnimations().forEach((animation) => animation.cancel())
       spark.style.left = `${x}px`
       spark.style.top = `${y}px`
-      spark.style.color = sparkColors[next % sparkColors.length]
-      const drift = next % 2 === 0 ? 8 : -8
+      const palette = touch ? touchColors : sparkColors
+      spark.style.color = palette[next % palette.length]
       spark.animate([
-        { opacity: 0, transform: 'translate(-50%, -50%) scale(.35)' },
-        { opacity: .93, transform: 'translate(-50%, -50%) rotate(12deg) scale(1)', offset: .18 },
-        { opacity: 0, transform: `translate(${drift}px, -19px) rotate(65deg) scale(.3)` },
-      ], { duration: 480, easing: 'ease-out' })
+        { opacity: touch ? .9 : 0, transform: 'translate(-50%, -50%) scale(.45)' },
+        { opacity: 1, transform: `translate(${dx * .5}px, ${dy * .5}px) rotate(24deg) scale(${touch ? 1.45 : 1})`, offset: .22 },
+        { opacity: 0, transform: `translate(${dx}px, ${dy}px) rotate(85deg) scale(.25)` },
+      ], { duration: touch ? 620 : 480, easing: 'ease-out' })
       next++
+    }
+
+    function emit(x: number, y: number, gesture: 'mouse' | 'tap' | 'swipe') {
+      if (document.hidden) return
+      const now = performance.now()
+      if (gesture !== 'tap' && (now - lastTime < 32 || (now - lastTime < 400 && Math.hypot(x - lastX, y - lastY) < 8))) return
+      if (gesture === 'mouse') {
+        sparkAt(x, y, next % 2 === 0 ? 8 : -8, -19, false)
+      } else {
+        const count = gesture === 'tap' ? 6 : 2
+        const radius = gesture === 'tap' ? 48 : 30
+        const phase = next * .8
+        for (let i = 0; i < count; i++) {
+          const angle = phase + i * 2 * Math.PI / count
+          sparkAt(x, y, Math.cos(angle) * radius, Math.sin(angle) * radius, true)
+        }
+      }
       lastTime = now
       lastX = x
       lastY = y
     }
 
     function move(event: PointerEvent) {
-      if (event.pointerType === 'mouse' && !event.buttons) emit(event.clientX, event.clientY)
+      if (event.pointerType === 'mouse' && !event.buttons) emit(event.clientX, event.clientY, 'mouse')
     }
 
     function touch(event: TouchEvent) {
       if (event.touches.length === 1) {
         const finger = event.touches[0]
-        emit(finger.clientX, finger.clientY)
+        emit(finger.clientX, finger.clientY, event.type === 'touchstart' ? 'tap' : 'swipe')
       }
     }
 

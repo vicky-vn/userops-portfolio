@@ -287,7 +287,17 @@ export function App() {
                     <h3>{group.title}</h3>
                     {group.tools.length > 0 && (
                       <ul className="tags" aria-label="Tools">
-                        {group.tools.map((tool) => <li key={tool}>{tool}</li>)}
+                        {group.tools.map((tool) => (
+                          <li
+                            key={tool}
+                            onPointerDown={(event) => {
+                              if (event.pointerType === 'touch') event.currentTarget.dataset.pressed = 'true'
+                            }}
+                            onLostPointerCapture={(event) => { delete event.currentTarget.dataset.pressed }}
+                          >
+                            {tool}
+                          </li>
+                        ))}
                       </ul>
                     )}
                   </li>
