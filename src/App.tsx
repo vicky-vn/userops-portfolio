@@ -72,7 +72,7 @@ function ThemeToggle() {
 
   useLayoutEffect(() => {
     document.documentElement.dataset.theme = dark ? 'dark' : 'light'
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#131321' : '#f8f7fc')
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#1c1e1c' : '#f7f4ee')
   }, [dark])
 
   const label = dark ? 'Switch to light mode' : 'Switch to dark mode'

@@ -1,13 +1,8 @@
 .timeline-board {
   padding: clamp(1rem, 3.2vw, 2.3rem);
-  border: 1px solid #d6c8e8;
+  border: 1px solid var(--line);
   border-radius: 1.3rem;
-  background:
-    repeating-linear-gradient(0deg, #b59bd111 0 1px, transparent 1px 2.35rem),
-    repeating-linear-gradient(90deg, #b59bd111 0 1px, transparent 1px 2.35rem),
-    radial-gradient(ellipse at 92% 7%, #e5d6fc 0, transparent 61%),
-    linear-gradient(145deg, #fdfbff, #f0eaf9);
-  box-shadow: inset 0 1px 0 #fff, 0 .85rem 2.75rem #75549319;
+  background: var(--inset);
 }
 
 .timeline-list {
@@ -35,13 +30,12 @@
 }
 
 .timeline-list::before {
-  background: linear-gradient(var(--timeline-direction), #4f9cae, #ada4d4 68%, #b5b3d050);
+  background: var(--edge);
 }
 
 .timeline-list::after {
-  background: linear-gradient(var(--timeline-direction), transparent 34%, #5bb8d6 48%, #c9fff6 52%, #7996e4 58%, transparent 72%);
+  background: linear-gradient(var(--timeline-direction), transparent 34%, var(--accent) 52%, transparent 72%);
   background-size: var(--signal-size);
-  box-shadow: 0 0 .65rem #70adce72;
   opacity: 0;
 }
 
@@ -66,22 +60,21 @@
   width: 2.25rem;
   height: 2.25rem;
   place-items: center;
-  border: 1px solid #b5a4d3;
+  border: 1px solid var(--line);
   border-radius: .72rem;
-  background: linear-gradient(145deg, #fff, #e8ddfa);
-  box-shadow: inset 0 0 0 2px #fff9;
-  color: #65508e;
+  background: var(--inset);
+  color: var(--ink);
   transition: border-color 220ms ease, box-shadow 220ms ease, background 220ms ease;
 }
 
 .timeline-step:first-child .timeline-node {
-  border-color: #82b4bf;
-  background: linear-gradient(145deg, #f8fffe, #d2eeef);
-  color: #2e6471;
+  border-color: var(--line);
+  background: var(--surface);
+  color: var(--ink);
 }
 
 .timeline-period {
-  color: #57476d;
+  color: var(--muted);
   font: 600 .76rem/1.4 ui-monospace, 'SFMono-Regular', Consolas, monospace;
   overflow-wrap: anywhere;
 }
@@ -124,7 +117,6 @@
   .timeline-list[data-revealed="true"] .timeline-node {
     animation: timeline-node-pulse 550ms var(--step-delay) ease-out backwards;
   }
-
 }
 
 @keyframes timeline-node-pulse {

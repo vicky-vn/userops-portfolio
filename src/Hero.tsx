@@ -13,8 +13,8 @@ function HeroNameLine({ name, nickname }: { name: string; nickname?: string }) {
         stays ? (
           <span className="hero-name-letter" key={index}>
             {letter}
-            <span className="hero-name-light hero-name-light-teal" aria-hidden="true">{letter}</span>
-            <span className="hero-name-light hero-name-light-blue" aria-hidden="true">{letter}</span>
+            <span className="hero-name-light hero-name-light-inner" aria-hidden="true">{letter}</span>
+            <span className="hero-name-light hero-name-light-crossed" aria-hidden="true">{letter}</span>
           </span>
         ) : letter
       )) : name}

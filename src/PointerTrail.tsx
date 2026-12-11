@@ -1,8 +1,8 @@
 import { useEffect, useRef } from 'react'
 
 const sparkCount = 36
-const sparkColors = ['#785ecc', '#008c98', '#b67524']
-const touchColors = ['#9661ff', '#00afbc', '#ffa947']
+const sparkColors = ['#a64221', '#746f64', '#bd8667']
+const touchColors = ['#b55732', '#f2986c', '#938575']
 
 export function PointerTrail() {
   const layer = useRef<HTMLDivElement>(null)

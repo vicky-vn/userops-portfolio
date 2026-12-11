@@ -1,8 +1,7 @@
 .timeline-step:has(.experience-role:is(:hover, :focus-visible, [aria-expanded="true"])) .timeline-node {
-  border-color: #79b3c6;
-  background: #e4f7fa;
-  box-shadow: 0 0 0 .22rem #b4dce9a8, 0 0 1rem #73b4cd55;
-  color: #285970;
+  border-color: var(--accent);
+  background: var(--surface);
+  color: var(--accent);
 }
 
 .experience-role {
@@ -15,27 +14,25 @@
   min-width: 0;
   min-height: 5.35rem;
   padding: .84rem .78rem;
-  border: 1px solid #d0c4e5;
+  border: 1px solid var(--line);
   border-radius: .78rem;
   color: var(--ink);
-  background: linear-gradient(145deg, #fffefef0, #f8f4ffe0);
-  box-shadow: inset 0 1px 0 #fff, 0 .24rem .7rem #71548f13;
+  background: var(--surface);
   text-align: start;
   cursor: pointer;
   transition: background 220ms ease, border-color 220ms ease, box-shadow 220ms ease, transform 220ms ease;
 }
 
 .experience-role:is(:hover, :focus-visible, [aria-expanded="true"]) {
-  border-color: #9bafcf;
-  background: linear-gradient(135deg, #fff, #edf6fc);
-  box-shadow: inset 0 1px 0 #fff, 0 .42rem 1.16rem #7186b632;
+  border-color: var(--accent);
+  background: var(--surface);
 }
 
 .experience-role-copy { display: grid; gap: .28rem; }
 .experience-role-copy strong { font-size: .98rem; line-height: 1.23; overflow-wrap: anywhere; }
 
 .experience-role-company {
-  color: var(--accent);
+  color: var(--muted);
   font-size: .85rem;
   font-weight: 700;
 }
@@ -66,17 +63,15 @@ html:has(.experience-panel[open]) { overflow: hidden; }
   overflow-y: auto;
   overflow-wrap: anywhere;
   overscroll-behavior: contain;
-  border: 1px solid #fff;
+  border: 1px solid var(--line);
   border-radius: 1rem;
-  background:
-    radial-gradient(ellipse at 100% 0, #eadffd, transparent 68%),
-    linear-gradient(145deg, #fffffff0 0, #fdfaffcf 100%);
-  box-shadow: 0 0 0 1px #cbb6e2, 0 1.65rem 4.4rem #2511354d, inset 0 1px 0 #fff;
+  background: var(--surface);
+  box-shadow: 0 1rem 3rem #16161333;
   color: var(--ink);
 }
 
 .experience-panel::backdrop {
-  background: #2a203c66;
+  background: #17171580;
   backdrop-filter: blur(7px);
 }
 
@@ -85,7 +80,7 @@ html:has(.experience-panel[open]) { overflow: hidden; }
   inset: 0;
   z-index: -1;
   opacity: 0;
-  background: linear-gradient(118deg, transparent 42%, #ba97ef5b 48%, #ffffffb8 50%, #9db5fb73 52%, transparent 57%) right center / 330% 100% no-repeat;
+  background: linear-gradient(118deg, transparent 42%, #b7afa234 50%, transparent 57%) right center / 330% 100% no-repeat;
   pointer-events: none;
   content: '';
 }
@@ -99,8 +94,8 @@ html:has(.experience-panel[open]) { overflow: hidden; }
   align-items: start;
   gap: .6rem .8rem;
   padding: clamp(.85rem, 3vw, 1.65rem) clamp(.9rem, 3.5vw, 2rem);
-  border-bottom: 1px solid #ded0ec;
-  background: #fbf6fff2;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
   backdrop-filter: blur(14px);
 }
 
@@ -116,16 +111,16 @@ html:has(.experience-panel[open]) { overflow: hidden; }
   height: 44px;
   place-items: center;
   padding: 0;
-  border: 1px solid #ccbae4;
+  border: 1px solid var(--line);
   border-radius: 50%;
   color: var(--accent);
-  background: #fff9;
+  background: var(--surface);
   cursor: pointer;
 }
 
 .experience-close:hover {
-  border-color: #a78bc8;
-  background: #eee4fb;
+  border-color: var(--edge);
+  background: var(--inset);
 }
 
 .experience-company-icon {
@@ -134,15 +129,14 @@ html:has(.experience-panel[open]) { overflow: hidden; }
   width: 2.8rem;
   height: 2.8rem;
   place-items: center;
-  border: 1px solid #cbb5eb;
+  border: 1px solid var(--line);
   border-radius: .7rem;
-  color: var(--accent);
-  background: linear-gradient(140deg, #fff, #e6d8fa);
-  box-shadow: inset 0 1px 0 #fff;
+  color: var(--ink);
+  background: var(--inset);
 }
 
 .experience-panel-company {
-  color: var(--accent);
+  color: var(--muted);
   font-size: .92rem;
   font-weight: 700;
 }
@@ -175,14 +169,14 @@ html:has(.experience-panel[open]) { overflow: hidden; }
   align-items: start;
   gap: .6rem;
   padding: .65rem 0;
-  border-top: 1px solid #dcd0e9;
+  border-top: 1px solid var(--line);
 }
 
-.experience-outcomes li:last-child { border-bottom: 1px solid #dcd0e9; }
+.experience-outcomes li:last-child { border-bottom: 1px solid var(--line); }
 
 .experience-outcomes svg {
   margin-block-start: .24rem;
-  color: #7350a6;
+  color: var(--accent);
 }
 
 .experience-tools {
@@ -190,7 +184,7 @@ html:has(.experience-panel[open]) { overflow: hidden; }
   min-width: 0;
   align-items: center;
   gap: .35rem;
-  color: var(--accent);
+  color: var(--muted);
   font: 600 .9rem/1.4 ui-monospace, 'SFMono-Regular', Consolas, monospace;
 }
 
