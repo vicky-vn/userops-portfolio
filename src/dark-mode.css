@@ -119,10 +119,6 @@
 [data-theme="dark"] .experience-outcomes svg,
 [data-theme="dark"] .certification-face .entry-links a { color: var(--accent); }
 [data-theme="dark"] .education-diploma { --diploma-edge: var(--line); }
-[data-theme="dark"] .education-diplomas li:nth-child(even) .education-diploma {
-  --diploma-edge: #384e5c;
-  background: linear-gradient(145deg, #263442, var(--dark-surface));
-}
 
 [data-theme="dark"] :is(.experience-role-logo, .diploma-logo) {
   background: #fff;

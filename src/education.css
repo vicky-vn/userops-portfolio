@@ -17,11 +17,6 @@
   transition: transform 300ms ease, box-shadow 300ms ease;
 }
 
-.education-diplomas li:nth-child(even) .education-diploma {
-  --diploma-ink: #265968;
-  --diploma-edge: #bfd9df;
-  background: radial-gradient(ellipse at 0 0, #ebf6f7, transparent 68%), #fffdf9;
-}
 
 .education-diploma::before {
   position: absolute;

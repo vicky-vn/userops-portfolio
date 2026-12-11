@@ -153,7 +153,7 @@ export const portfolio: Portfolio = {
       title: 'Bachelor of Technology in Computer Science & Engineering',
       organization: 'SRM Institute of Science & Technology',
       icon: 'organizations/srm-institute.png',
-      period: '2016 – 2020',
+      period: 'Jul 2016 – Jun 2020',
     },
   ],
   projects: [
