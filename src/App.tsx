@@ -1,24 +1,35 @@
 import {
+  ArrowUp,
+  ChartNoAxesCombined,
   Cloud,
   CodeXml,
   Database,
-  Download,
-  FileText,
+  ExternalLink,
   Layers3,
-  Mail,
   Menu,
+  Moon,
   Plug2,
   ScanSearch,
+  ShieldCheck,
+  Sun,
   X,
 } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
-import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react'
 import type { ReactNode } from 'react'
 import { AboutContent } from './AboutContent'
-import { fullName, initials, portfolio, resumeUrl } from './data/portfolio'
+import { CubeGallery } from './CubeGallery'
+import { Certifications } from './Certifications'
+import { fullName, initials, portfolio, publicFileUrl } from './data/portfolio'
 import type { PortfolioEntry } from './data/portfolio'
+import { Education } from './Education'
+import { EntryDetails } from './EntryDetails'
 import { Hero } from './Hero'
+import { PointerTrail } from './PointerTrail'
 import { ProfessionalExperience } from './ProfessionalExperience'
+
+const { email, links: contactLinks } = portfolio.contact
+const hasContact = Boolean(email || contactLinks.length)
 
 const navigation = [
   { id: 'about', label: 'About' },
@@ -27,9 +38,7 @@ const navigation = [
   { id: 'education', label: 'Education' },
   { id: 'projects', label: 'Projects' },
   { id: 'certifications', label: 'Certifications' },
-  { id: 'hackathons', label: 'Hackathons' },
-  { id: 'resume', label: 'Resume' },
-  { id: 'contact', label: 'Contact' },
+  ...(hasContact ? [{ id: 'contact', label: 'Contact' }] : []),
 ]
 
 const skillIcons: Record<string, LucideIcon> = {
@@ -40,19 +49,85 @@ const skillIcons: Record<string, LucideIcon> = {
   'diagnostics-support': ScanSearch,
 }
 
+const projectIcons: Record<string, LucideIcon> = {
+  filterit: ShieldCheck,
+  cryptoxtract: ChartNoAxesCombined,
+}
+
 function subscribeToLocation(listener: () => void) {
   window.addEventListener('hashchange', listener)
   return () => window.removeEventListener('hashchange', listener)
 }
 
+function ThemeToggle() {
+  const [dark, setDark] = useState(() => {
+    try {
+      return localStorage.getItem('portfolio-theme') === 'dark'
+    } catch {
+      return false
+    }
+  })
+
+  useLayoutEffect(() => {
+    document.documentElement.dataset.theme = dark ? 'dark' : 'light'
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#131321' : '#f8f7fc')
+  }, [dark])
+
+  const label = dark ? 'Switch to light mode' : 'Switch to dark mode'
+  const Icon = dark ? Sun : Moon
+
+  return (
+    <button
+      type="button"
+      className="theme-toggle button-secondary"
+      aria-label={label}
+      title={label}
+      onClick={() => {
+        setDark(!dark)
+        try {
+          localStorage.setItem('portfolio-theme', dark ? 'light' : 'dark')
+        } catch {
+          // The toggle still works when browser storage is unavailable.
+        }
+      }}
+    >
+      <Icon size={19} aria-hidden="true" />
+    </button>
+  )
+}
+
 function Header() {
   const [menuOpen, setMenuOpen] = useState(false)
+  const header = useRef<HTMLElement>(null)
   const menuButton = useRef<HTMLButtonElement>(null)
   const sectionId = useSyncExternalStore(subscribeToLocation, () => window.location.hash.slice(1), () => '')
+
+  useEffect(() => {
+    if (!menuOpen) return
+
+    function closeOutsideHeader(event: Event) {
+      if (event.target instanceof Node && !header.current?.contains(event.target)) setMenuOpen(false)
+    }
+
+    function closeOnDesktop(event: MediaQueryListEvent) {
+      if (!event.matches) setMenuOpen(false)
+    }
+
+    const mobileLayout = window.matchMedia('(max-width: 68rem)')
+    document.addEventListener('pointerdown', closeOutsideHeader)
+    document.addEventListener('focusin', closeOutsideHeader)
+    mobileLayout.addEventListener('change', closeOnDesktop)
+    return () => {
+      document.removeEventListener('pointerdown', closeOutsideHeader)
+      document.removeEventListener('focusin', closeOutsideHeader)
+      mobileLayout.removeEventListener('change', closeOnDesktop)
+    }
+  }, [menuOpen])
 
   return (
     <header
       className="site-header"
+      ref={header}
       onKeyDown={(event) => {
         if (event.key === 'Escape' && menuOpen) {
           setMenuOpen(false)
@@ -85,7 +160,6 @@ function Header() {
             {navigation.map(({ id, label }) => (
               <li key={id}>
                 <a
-                  className={id === 'resume' ? 'nav-resume' : undefined}
                   href={`#${id}`}
                   aria-current={id === sectionId ? 'location' : undefined}
                   onClick={() => setMenuOpen(false)}
@@ -96,6 +170,7 @@ function Header() {
             ))}
           </ul>
         </nav>
+        <ThemeToggle />
       </div>
     </header>
   )
@@ -110,35 +185,65 @@ function Section({ id, title, children }: { id: string; title: string; children:
   )
 }
 
-function Entries({ entries, empty }: { entries: PortfolioEntry[]; empty: string }) {
-  if (!entries.length) return <p className="empty-state">{empty}</p>
+function Projects({ entries }: { entries: PortfolioEntry[] }) {
+  if (!entries.length) return <p className="empty-state">Projects coming soon.</p>
 
   return (
-    <ul className="entries">
-      {entries.map((entry) => (
-        <li key={entry.id}>
-          <article className="entry">
+    <CubeGallery
+      entries={entries}
+      itemName="project"
+      faceClass="entry"
+      renderEntry={(entry) => {
+        const Icon = projectIcons[entry.id] ?? CodeXml
+        return (
+          <>
             <div className="entry-heading">
-              <h3>{entry.title}</h3>
+              <h3 className="entry-title">
+                <span className="project-mark" aria-hidden="true">
+                  {entry.icon ? <img className="entry-icon" src={publicFileUrl(entry.icon)} alt="" width={28} height={28} loading="lazy" /> : <Icon size={25} />}
+                </span>
+                {entry.title}
+              </h3>
               {entry.period && <span className="entry-period">{entry.period}</span>}
             </div>
             {entry.organization && <p className="entry-organization">{entry.organization}</p>}
-            {entry.description && <p>{entry.description}</p>}
-            {!!entry.highlights?.length && (
-              <ul className="entry-highlights">
-                {entry.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}
-              </ul>
-            )}
-            {!!entry.tags?.length && <ul className="tags">{entry.tags.map((tag) => <li key={tag}>{tag}</li>)}</ul>}
-            {!!entry.links?.length && (
-              <ul className="entry-links">
-                {entry.links.map((link) => <li key={link.href}><a href={link.href}>{link.label}</a></li>)}
-              </ul>
-            )}
-          </article>
-        </li>
-      ))}
-    </ul>
+            <EntryDetails entry={entry} collapseHighlights />
+          </>
+        )
+      }}
+    />
+  )
+}
+
+function Footer() {
+  return (
+    <footer className="site-footer">
+      <div className="shell footer-inner">
+        {hasContact && (
+          <nav className="footer-contact" id="contact" aria-label="Contact links" tabIndex={-1}>
+            <ul className="contact-links">
+              {email && (
+                <li>
+                  <a className="contact-icon" href={`mailto:${email}`} aria-label={`Email ${fullName}`} title="Email">
+                    <img src={publicFileUrl('contact/email.svg')} width={25} height={25} alt="" />
+                  </a>
+                </li>
+              )}
+              {contactLinks.map(({ href, label, icon }) => (
+                <li key={href}>
+                  <a className="contact-icon" href={href} aria-label={label} title={label} target="_blank" rel="noopener noreferrer">
+                    {icon ? <img src={publicFileUrl(icon)} width={23} height={23} alt="" /> : <ExternalLink size={19} aria-hidden="true" />}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )}
+        <a className="contact-icon footer-top" href="#top" aria-label="Back to top" title="Back to top">
+          <ArrowUp size={21} aria-hidden="true" />
+        </a>
+      </div>
+    </footer>
   )
 }
 
@@ -150,6 +255,7 @@ export function App() {
   return (
     <>
       <a className="skip-link" href="#main-content">Skip to content</a>
+      <PointerTrail />
       <Header />
       <main id="main-content" tabIndex={-1}>
         <Hero />
@@ -168,7 +274,6 @@ export function App() {
                   <li className="skill-card" key={group.id}>
                     <span className="skill-icon"><Icon size={22} aria-hidden="true" /></span>
                     <h3>{group.title}</h3>
-                    <p>{group.description}</p>
                     {group.tools.length > 0 && (
                       <ul className="tags" aria-label="Tools">
                         {group.tools.map((tool) => <li key={tool}>{tool}</li>)}
@@ -185,52 +290,20 @@ export function App() {
           </Section>
 
           <Section id="education" title="Education">
-            <Entries entries={portfolio.education} empty="Education details coming soon." />
+            <Education entries={portfolio.education} />
           </Section>
 
           <Section id="projects" title="Projects">
-            <Entries entries={portfolio.projects} empty="Projects coming soon." />
+            <Projects entries={portfolio.projects} />
           </Section>
 
-          <div className="section-pair">
-            <Section id="certifications" title="Certifications">
-              <Entries entries={portfolio.certifications} empty="Certification details coming soon." />
-            </Section>
-            <Section id="hackathons" title="Hackathons">
-              <Entries entries={portfolio.hackathons} empty="Hackathon details coming soon." />
-            </Section>
-          </div>
+          <Section id="certifications" title="Certifications">
+            <Certifications entries={portfolio.certifications} />
+          </Section>
 
-          <div className="section-pair closing-sections">
-            <Section id="resume" title="Resume">
-              {resumeUrl ? (
-                <div className="actions">
-                  <a className="button button-secondary" href={resumeUrl}><FileText size={17} aria-hidden="true" /> View PDF</a>
-                  <a className="button button-primary" href={resumeUrl} download><Download size={17} aria-hidden="true" /> Download PDF</a>
-                </div>
-              ) : <p className="empty-state">A downloadable resume is coming soon.</p>}
-            </Section>
-            <Section id="contact" title="Contact">
-              {portfolio.contact.email || portfolio.contact.links.length ? (
-                <ul className="actions contact-links">
-                  {portfolio.contact.email && (
-                    <li><a className="button button-primary" href={`mailto:${portfolio.contact.email}`}><Mail size={17} aria-hidden="true" /> Email me</a></li>
-                  )}
-                  {portfolio.contact.links.map(({ href, label }) => (
-                    <li key={href}><a className="button button-secondary" href={href}>{label}</a></li>
-                  ))}
-                </ul>
-              ) : <p className="empty-state">Contact details coming soon.</p>}
-            </Section>
-          </div>
         </div>
       </main>
-      <footer className="site-footer">
-        <div className="shell footer-inner">
-          <span>{fullName}</span>
-          <a href="#top">Back to top</a>
-        </div>
-      </footer>
+      <Footer />
     </>
   )
 }

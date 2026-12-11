@@ -1,0 +1,158 @@
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  background: #131321;
+  --ink: #f2eefb;
+  --muted: #c6c1d6;
+  --accent: #d1b7ff;
+  --primary: #6944a7;
+  --primary-hover: #7752b5;
+  --line: #3a344d;
+  --glass-edge: #554b70;
+  --glass-shine: #ffffff14;
+  --dark-surface: #201e31;
+  --dark-raised: #2b263e;
+  --dark-hover: #37304d;
+  --dark-shadow: 0 .6rem 1.8rem #08071555;
+}
+
+[data-theme="dark"] :is(.site-header, .site-nav) {
+  background: #191827f5;
+  border-color: var(--line);
+}
+
+[data-theme="dark"] :is(.button-secondary, .menu-toggle, .brand-mark, .hero-roles, .experience-close, .experience-company-icon) {
+  background: var(--dark-raised);
+  border-color: var(--glass-edge);
+  box-shadow: inset 0 1px 0 var(--glass-shine);
+}
+
+[data-theme="dark"] :is(.button-secondary:hover, .experience-close:hover, .site-nav a:hover, .site-nav a:focus-visible, .site-nav a[aria-current]) {
+  background: var(--dark-hover);
+}
+
+[data-theme="dark"] .hero {
+  border-color: var(--line);
+  background:
+    radial-gradient(ellipse at 82% 40%, #342553, transparent 68%),
+    radial-gradient(ellipse at 7% 5%, #202e50, transparent 54%),
+    linear-gradient(130deg, #161a2d, #171427);
+}
+
+[data-theme="dark"] .hero h1 { color: #f4f0ff; }
+[data-theme="dark"] .hero-cards span {
+  background: linear-gradient(135deg, #ad92e331, #a7b6ff0a 56%, #8254b955);
+  box-shadow: inset 0 1px 0 #d7c3ff45, var(--dark-shadow);
+}
+[data-theme="dark"] .hero-orbits::before {
+  background: radial-gradient(ellipse at 51% 48%, #5c64b14d, #434b8a24 44%, transparent 72%);
+}
+[data-theme="dark"] .hero-orbit-ring {
+  background: linear-gradient(155deg, #b4a4ed26, transparent 58%, #9b8ee72b);
+  box-shadow: inset 0 0 0 1px #d3c9ff35, 0 0 1.2rem #9581b43b;
+}
+[data-theme="dark"] .hero-lens-shell {
+  background:
+    radial-gradient(ellipse at 27% 15%, #c1b0fc99 0%, #8577de45 28%, transparent 52%),
+    radial-gradient(ellipse at 77% 76%, #5273d4, transparent 58%),
+    linear-gradient(140deg, #403770, #291b58 65%, #353572);
+  border-color: #ac9ddbb0;
+  box-shadow: inset .7rem .45rem 1.9rem #d8c7ff30, 0 1rem 3.6rem #08051d80;
+}
+[data-theme="dark"] .hero-name-light-teal {
+  background-image: linear-gradient(108deg, transparent 12%, #40d6cb 35%, #a9fff1 50%, #40d6cb 65%, transparent 88%);
+}
+[data-theme="dark"] .hero-name-light-blue {
+  background-image: linear-gradient(108deg, transparent 12%, #81abff 35%, #d3efff 50%, #81abff 65%, transparent 88%);
+}
+
+[data-theme="dark"] .about-greeting .rotating-text { color: #c3caff; }
+[data-theme="dark"] .profile-portrait {
+  background: var(--dark-raised);
+  box-shadow: inset 0 1px 0 var(--glass-shine), .45rem .5rem 0 #2b223d, .45rem .5rem 0 1px var(--glass-edge), var(--dark-shadow);
+}
+
+[data-theme="dark"] :is(.skill-icon, .project-mark, .portrait-initials, .diploma-seal, .tags li) {
+  background: var(--dark-raised);
+  color: var(--accent);
+  border-color: var(--glass-edge);
+  box-shadow: none;
+}
+
+[data-theme="dark"] :is(.skill-card, .entry, .experience-role, .education-diploma, .certification-face, .experience-panel) {
+  background: linear-gradient(145deg, var(--dark-raised), var(--dark-surface));
+  border-color: var(--glass-edge);
+  box-shadow: var(--dark-shadow);
+  color: var(--ink);
+}
+
+[data-theme="dark"] :is(.experience-role:hover, .experience-role:focus-visible, .experience-role[aria-expanded="true"]) {
+  background: #273248;
+  border-color: #788aab;
+}
+
+[data-theme="dark"] :is(.timeline-board, .certification-showcase, .profile-portrait-placeholder) {
+  background:
+    radial-gradient(ellipse at 90% 0%, #342747, transparent 65%),
+    linear-gradient(140deg, #1c2235, #211d31);
+  border-color: var(--line);
+  box-shadow: var(--dark-shadow);
+}
+
+[data-theme="dark"] .timeline-node {
+  background: var(--dark-raised);
+  border-color: var(--glass-edge);
+  box-shadow: none;
+  color: var(--accent);
+}
+[data-theme="dark"] .timeline-step:first-child .timeline-node,
+[data-theme="dark"] .timeline-step:has(.experience-role:is(:hover, :focus-visible, [aria-expanded="true"])) .timeline-node {
+  background: #223d49;
+  border-color: #507787;
+  color: #a0eff0;
+}
+[data-theme="dark"] :is(.timeline-period, .certification-meta, .certification-face .entry-description, .certification-face .entry-highlights) {
+  color: var(--muted);
+}
+[data-theme="dark"] .experience-panel-header { background: #262239; border-color: var(--line); }
+[data-theme="dark"] .experience-panel::backdrop { background: #070613aa; }
+[data-theme="dark"] .experience-outcomes li { border-color: var(--line); }
+[data-theme="dark"] .experience-outcomes svg,
+[data-theme="dark"] .certification-face .entry-links a { color: var(--accent); }
+[data-theme="dark"] .education-diploma { --diploma-edge: var(--line); }
+[data-theme="dark"] .education-diplomas li:nth-child(even) .education-diploma {
+  --diploma-edge: #384e5c;
+  background: linear-gradient(145deg, #263442, var(--dark-surface));
+}
+
+[data-theme="dark"] :is(.experience-role-logo, .diploma-logo) {
+  background: #fff;
+  border-radius: .3rem;
+  padding: .25rem;
+  object-position: center;
+}
+
+[data-theme="dark"] .certification-emblem {
+  background: radial-gradient(circle at 37% 28%, #4e3c32, #292333);
+  border-color: #946e49;
+  box-shadow: inset 0 0 0 .34rem #2b2534, var(--dark-shadow);
+  color: #f2c989;
+}
+[data-theme="dark"] .certification-emblem svg { filter: none; }
+[data-theme="dark"] .certification-badge { box-shadow: none; }
+[data-theme="dark"] .cube-arrow {
+  background: var(--dark-raised);
+  border-color: var(--glass-edge);
+  color: var(--ink);
+}
+[data-theme="dark"] .cube-arrow:hover { background: var(--dark-hover); }
+[data-theme="dark"] .cube-page,
+[data-theme="dark"] .cube-page[aria-current="true"]::before { color: #b8c4ff; }
+
+[data-theme="dark"] .contact-links .contact-icon {
+  background: var(--dark-raised);
+  color: var(--accent);
+  border-color: var(--glass-edge);
+}
+[data-theme="dark"] .contact-links .contact-icon:is(:hover, :focus-visible) { background: var(--dark-hover); }
+[data-theme="dark"] .contact-icon img[src$="/github.svg"] { filter: brightness(2.4); }
+[data-theme="dark"] .contact-icon img[src$="/linkedin.svg"] { filter: brightness(1.7); }

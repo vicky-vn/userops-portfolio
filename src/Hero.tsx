@@ -1,78 +1,30 @@
-import { FileText, Pause, Play } from 'lucide-react'
+import { RotatingText } from './RotatingText'
+import { FileDown, FileSearch } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
-import { portfolio } from './data/portfolio'
+import { fullName, portfolio, resumeUrl } from './data/portfolio'
+import { matchNicknameLetters } from './nameAssembly'
 
-function HeroNameLine({ name }: { name: string }) {
+function HeroNameLine({ name, nickname }: { name: string; nickname?: string }) {
+  const letters = nickname ? matchNicknameLetters(nickname, name) : null
+
   return (
     <span className="hero-name-line">
-      {name}
-      <span className="hero-name-light hero-name-light-violet" aria-hidden="true">{name}</span>
-      <span className="hero-name-light hero-name-light-blue" aria-hidden="true">{name}</span>
+      {letters ? letters.map(({ letter, index, stays }) => (
+        stays ? (
+          <span className="hero-name-letter" key={index}>
+            {letter}
+            <span className="hero-name-light hero-name-light-teal" aria-hidden="true">{letter}</span>
+            <span className="hero-name-light hero-name-light-blue" aria-hidden="true">{letter}</span>
+          </span>
+        ) : letter
+      )) : name}
     </span>
-  )
-}
-
-function RotatingRoles({ playing }: { playing: boolean }) {
-  const { roles } = portfolio
-  const windowRef = useRef<HTMLDivElement>(null)
-  const animations = useRef<Animation[]>([])
-
-  useEffect(() => {
-    const titleWindow = windowRef.current
-    if (!titleWindow?.animate || roles.length < 2) return
-
-    const slide = 320
-    const slot = 2560 + slide * 2
-    const duration = slot * roles.length
-    const frames: Keyframe[] = [
-      { opacity: 0, transform: 'translateY(100%)', offset: 0, easing: 'cubic-bezier(.2,.75,.3,1)' },
-      { opacity: 1, transform: 'translateY(0)', offset: slide / duration },
-      { opacity: 1, transform: 'translateY(0)', offset: (slot - slide) / duration, easing: 'ease-in' },
-      { opacity: 0, transform: 'translateY(-100%)', offset: slot / duration },
-      { opacity: 0, transform: 'translateY(-100%)', offset: 1 },
-    ]
-
-    animations.current = Array.from(titleWindow.children, (title, index) =>
-      title.animate(frames, { duration, delay: index * slot - slide, iterations: Infinity, fill: 'both' }),
-    )
-
-    return () => {
-      animations.current.forEach((animation) => animation.cancel())
-      animations.current = []
-    }
-  }, [roles])
-
-  useEffect(() => {
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
-    function syncPlayback() {
-      for (const animation of animations.current) {
-        if (playing && !reducedMotion.matches) animation.play()
-        else animation.pause()
-      }
-    }
-
-    syncPlayback()
-    reducedMotion.addEventListener('change', syncPlayback)
-    return () => reducedMotion.removeEventListener('change', syncPlayback)
-  }, [playing, roles])
-
-  if (!roles.length) return null
-
-  return (
-    <div className="hero-roles">
-      <span className="visually-hidden">{roles.join(', ')}</span>
-      <div className="hero-role-window" aria-hidden="true" ref={windowRef}>
-        {roles.map((role) => <span key={role}>{role}</span>)}
-      </div>
-    </div>
   )
 }
 
 export function Hero() {
   const scene = useRef<HTMLElement>(null)
   const [inView, setInView] = useState(true)
-  const [paused, setPaused] = useState(false)
-  const playing = inView && !paused
 
   useEffect(() => {
     const hero = scene.current
@@ -83,10 +35,8 @@ export function Hero() {
     return () => observer.disconnect()
   }, [])
 
-  const label = paused ? 'Play hero animations' : 'Pause hero animations'
-
   return (
-    <section className="hero" id="top" aria-labelledby="hero-title" tabIndex={-1} data-playing={playing} ref={scene}>
+    <section className="hero" id="top" aria-labelledby="hero-title" tabIndex={-1} data-playing={inView} ref={scene}>
       <div className="hero-grid" aria-hidden="true" />
       <div className="hero-cards" aria-hidden="true"><span /><span /><span /></div>
       <div className="hero-orbits" aria-hidden="true">
@@ -107,28 +57,31 @@ export function Hero() {
         <div className="hero-lens-ring"><span className="hero-lens-path" /></div>
         <div className="hero-lens-ring hero-lens-ring-crossed"><span className="hero-lens-path" /></div>
       </div>
-      <button
-        className="hero-motion-toggle"
-        type="button"
-        aria-label={label}
-        title={label}
-        onClick={() => setPaused((value) => !value)}
-      >
-        {paused ? <Play size={17} aria-hidden="true" /> : <Pause size={17} aria-hidden="true" />}
-      </button>
       <div className="shell hero-inner">
         <div className="hero-copy">
-          <RotatingRoles playing={playing} />
-          <h1 id="hero-title">
-            <HeroNameLine name={portfolio.name.first} />{' '}
+          {portfolio.roles.length > 0 && (
+            <div className="hero-roles">
+              <span className="visually-hidden">{portfolio.roles.join(', ')}</span>
+              <RotatingText words={portfolio.roles} playing={inView} />
+            </div>
+          )}
+          <h1 id="hero-title" aria-label={fullName}>
+            <HeroNameLine name={portfolio.name.first} nickname={portfolio.name.nickname} />{' '}
             <HeroNameLine name={portfolio.name.last} />
           </h1>
           <p className="hero-headline">{portfolio.headline}</p>
           <div className="actions hero-actions">
             <a className="button button-primary" href="#experience">View experience</a>
-            <a className="button button-secondary" href="#resume">
-              <FileText size={17} aria-hidden="true" /> View resume
-            </a>
+            {resumeUrl && (
+              <div id="resume" className="resume-actions" role="group" aria-label="Résumé">
+                <a className="button button-secondary" href={resumeUrl} aria-label="View résumé PDF" title="View résumé PDF">
+                  <FileSearch size={22} aria-hidden="true" />
+                </a>
+                <a className="button button-secondary" href={resumeUrl} download aria-label="Download résumé PDF" title="Download résumé PDF">
+                  <FileDown size={22} aria-hidden="true" />
+                </a>
+              </div>
+            )}
           </div>
         </div>
       </div>

@@ -1,6 +1,10 @@
-import { BriefcaseBusiness, Check, Maximize, X } from 'lucide-react'
+import { ArrowUpRight, BriefcaseBusiness, Check, X } from 'lucide-react'
 import { useId, useLayoutEffect, useRef, useState } from 'react'
+import type { CSSProperties } from 'react'
+import { publicFileUrl } from './data/portfolio'
 import type { PortfolioEntry } from './data/portfolio'
+import { useRevealOnScroll } from './useRevealOnScroll'
+import './timeline.css'
 import './experience.css'
 
 export function ProfessionalExperience({ entries }: { entries: PortfolioEntry[] }) {
@@ -9,6 +13,7 @@ export function ProfessionalExperience({ entries }: { entries: PortfolioEntry[] 
   const closeButton = useRef<HTMLButtonElement>(null)
   const opener = useRef<HTMLButtonElement>(null)
   const [selected, setSelected] = useState<PortfolioEntry | null>(null)
+  const timeline = useRevealOnScroll<HTMLOListElement>()
 
   useLayoutEffect(() => {
     const overlay = dialog.current
@@ -26,28 +31,31 @@ export function ProfessionalExperience({ entries }: { entries: PortfolioEntry[] 
   }
 
   return (
-    <div className="experience-board">
-      <ol className="experience-roles" aria-label="Professional roles">
-        {entries.map((entry) => (
-          <li key={entry.id}>
+    <div className="timeline-board">
+      <ol className="timeline-list" aria-label="Professional roles timeline" ref={timeline.ref} data-revealed={timeline.revealed}>
+        {entries.map((entry, index) => (
+          <li className="timeline-step" key={entry.id} style={{ '--step-delay': `${index * 110}ms` } as CSSProperties}>
+            <span className="timeline-node" aria-hidden="true"><BriefcaseBusiness size={16} /></span>
+            {entry.period && <span className="timeline-period timeline-date" id={`${id}-period-${index}`}>{entry.period}</span>}
             <button
-              className="experience-role"
+              className="timeline-card experience-role"
               type="button"
               aria-haspopup="dialog"
               aria-expanded={selected?.id === entry.id}
               aria-controls={`${id}-details`}
+              aria-describedby={entry.period ? `${id}-period-${index}` : undefined}
               onClick={(event) => {
                 opener.current = event.currentTarget
                 setSelected(entry)
               }}
             >
-              <span className="experience-role-node" aria-hidden="true" />
               <span className="experience-role-copy">
-                {entry.organization && <span className="experience-role-company">{entry.organization}</span>}
+                {entry.icon ? (
+                  <img className="experience-role-logo" src={publicFileUrl(entry.icon)} alt={entry.organization ?? ''} width={112} height={32} loading="lazy" />
+                ) : entry.organization && <span className="experience-role-company">{entry.organization}</span>}
                 <strong>{entry.title}</strong>
-                {entry.period && <span className="experience-period">{entry.period}</span>}
               </span>
-              <Maximize className="experience-role-open" size={16} aria-hidden="true" />
+              <ArrowUpRight className="experience-role-open" size={18} aria-hidden="true" />
             </button>
           </li>
         ))}
@@ -74,7 +82,7 @@ export function ProfessionalExperience({ entries }: { entries: PortfolioEntry[] 
               <div className="experience-panel-title">
                 {selected.organization && <p className="experience-panel-company">{selected.organization}</p>}
                 <h3 id={`${id}-title`}>{selected.title}</h3>
-                {selected.period && <span className="experience-period">{selected.period}</span>}
+                {selected.period && <span className="timeline-period">{selected.period}</span>}
               </div>
               <button
                 className="experience-close"

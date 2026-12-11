@@ -21,10 +21,13 @@ npm run preview
 Edit [`src/data/portfolio.ts`](src/data/portfolio.ts). The experience timeline reads from the `experience` array.
 
 - Put a profile photo in `public/` and set `profilePicture.file` to its path relative to that folder, such as `profile.jpg`. Set `profilePicture.alt` if the photo needs a different description. Use `name.nickname` to change the opening name in the About greeting.
-- Add experience, education, certifications, hackathons, or projects to the matching array. Each entry needs a unique `id` and `title`. Add an organization, period, description, highlights, tags, or links as needed.
+- Add experience, education, certifications, or projects to the matching array. Each entry needs a unique `id` and `title`. Add an organization, period, description, highlights, tags, or links as needed.
+- Set an entry’s `icon` to an image path relative to `public/`. Certification badges live in `public/badges/` and organization wordmarks in `public/organizations/`.
 - Add specific tools to a skill group’s `tools` array.
 - Put a resume PDF in `public/` and set `resume.file` to its path relative to that folder, such as `resume.pdf`.
-- Add a contact email and any profile links under `contact`.
+- Edit the footer email and profile links under `contact`. A profile link can include an `icon` path relative to `public/`.
+
+The organization wordmarks identify the employers and schools in the timeline. Artwork sources are [Accenture](https://www.accenture.com/us-en), [Cognizant](https://www.cognizant.com/us/en/about-cognizant/media-files), [University of Windsor](https://www.uwindsor.ca/), and [SRM Institute of Science & Technology](https://seeklogo.com/vector-logo/381994/srm-institute-of-science-and-technology).
 
 ## Push to GitHub
 

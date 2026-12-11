@@ -1,89 +1,54 @@
-.experience-board {
-  padding: clamp(1rem, 3.2vw, 2.3rem);
-  border: 1px solid #d6c8e8;
-  border-radius: 1.3rem;
-  background:
-    repeating-linear-gradient(0deg, #b59bd111 0 1px, transparent 1px 2.35rem),
-    repeating-linear-gradient(90deg, #b59bd111 0 1px, transparent 1px 2.35rem),
-    radial-gradient(ellipse at 92% 7%, #e5d6fc 0, transparent 61%),
-    linear-gradient(145deg, #fdfbff, #f0eaf9);
-  box-shadow: inset 0 1px 0 #fff, 0 .85rem 2.75rem #75549319;
-}
-
-.experience-roles {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
-  gap: .8rem;
-  min-width: 0;
-  margin: 0;
-  padding: 0;
-  list-style: none;
+.timeline-step:has(.experience-role:is(:hover, :focus-visible, [aria-expanded="true"])) .timeline-node {
+  border-color: #79b3c6;
+  background: #e4f7fa;
+  box-shadow: 0 0 0 .22rem #b4dce9a8, 0 0 1rem #73b4cd55;
+  color: #285970;
 }
 
 .experience-role {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  align-items: start;
-  gap: .65rem;
-  min-width: 0;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .55rem;
   width: 100%;
   height: 100%;
-  min-height: 5.3rem;
-  padding: .92rem .85rem;
-  border: 1px solid #cfc1e4;
-  border-radius: .76rem;
+  min-width: 0;
+  min-height: 5.35rem;
+  padding: .84rem .78rem;
+  border: 1px solid #d0c4e5;
+  border-radius: .78rem;
   color: var(--ink);
-  background: #fffc;
-  box-shadow: inset 0 1px 0 #fff;
+  background: linear-gradient(145deg, #fffefef0, #f8f4ffe0);
+  box-shadow: inset 0 1px 0 #fff, 0 .24rem .7rem #71548f13;
   text-align: start;
   cursor: pointer;
   transition: background 220ms ease, border-color 220ms ease, box-shadow 220ms ease, transform 220ms ease;
 }
 
-.experience-role:is(:hover, :focus-visible) {
-  border-color: #a58acb;
-  background: #fcf6ff;
-  box-shadow: inset 0 1px 0 #fff, 0 .35rem 1rem #8660b226;
+.experience-role:is(:hover, :focus-visible, [aria-expanded="true"]) {
+  border-color: #9bafcf;
+  background: linear-gradient(135deg, #fff, #edf6fc);
+  box-shadow: inset 0 1px 0 #fff, 0 .42rem 1.16rem #7186b632;
 }
 
-.experience-role[aria-expanded="true"] {
-  border-color: #a486ce;
-  background: radial-gradient(ellipse at 0 0, #fff, #ede0fa 92%);
-  box-shadow: inset 0 1px 0 #fff, 0 .3rem 1.2rem #8c61bd3e;
-}
-
-.experience-role-copy { display: grid; gap: .24rem; }
-.experience-role-copy strong { line-height: 1.2; overflow-wrap: anywhere; }
+.experience-role-copy { display: grid; gap: .28rem; }
+.experience-role-copy strong { font-size: .98rem; line-height: 1.23; overflow-wrap: anywhere; }
 
 .experience-role-company {
   color: var(--accent);
-  font-size: .88rem;
-  font-weight: 650;
+  font-size: .85rem;
+  font-weight: 700;
 }
 
-.experience-period {
-  color: #5d4c76;
-  font: 550 .8rem/1.4 ui-monospace, 'SFMono-Regular', Consolas, monospace;
-  overflow-wrap: anywhere;
-}
-
-.experience-role-node {
-  width: .6rem;
-  height: .6rem;
-  margin-top: .31rem;
-  border: 1px solid #fff;
-  border-radius: 50%;
-  background: #aa99c3;
-  box-shadow: 0 0 0 1px #ac97c7;
-}
-
-.experience-role[aria-expanded="true"] .experience-role-node {
-  background: #8050bf;
-  box-shadow: 0 0 0 .24rem #d8b8fa, 0 0 1rem .21rem #9254e681;
+.experience-role-logo {
+  display: block;
+  width: min(100%, 7.1rem);
+  height: 2rem;
+  object-fit: contain;
+  object-position: left center;
 }
 
 .experience-role-open {
-  align-self: center;
   color: var(--accent);
   transition: transform 210ms ease;
 }
@@ -188,7 +153,7 @@ html:has(.experience-panel[open]) { overflow: hidden; }
   overflow-wrap: anywhere;
 }
 
-.experience-panel-title .experience-period {
+.experience-panel-title .timeline-period {
   display: block;
   margin-top: .28rem;
 }
@@ -241,8 +206,8 @@ html:has(.experience-panel[open]) { overflow: hidden; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .experience-role[aria-expanded="true"] .experience-role-node {
-    animation: experience-node-pulse 540ms ease-out both;
+  .timeline-step:has(.experience-role[aria-expanded="true"]) .timeline-node {
+    animation: timeline-node-pulse 540ms ease-out both;
   }
 
   .experience-panel[open] {
@@ -268,12 +233,6 @@ html:has(.experience-panel[open]) { overflow: hidden; }
   .experience-outcomes li:nth-child(2) { --readout-delay: 320ms; }
   .experience-outcomes li:nth-child(n + 3) { --readout-delay: 390ms; }
   .experience-tools { --readout-delay: 450ms; }
-}
-
-@keyframes experience-node-pulse {
-  from { transform: scale(.85); }
-  40% { transform: scale(1.32); }
-  to { transform: scale(1); }
 }
 
 @keyframes experience-overlay-in {

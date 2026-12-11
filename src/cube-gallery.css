@@ -1,0 +1,81 @@
+.cube-gallery { display: grid; min-width: 0; gap: 1.05rem; }
+
+.cube-scene {
+  --turn: 1;
+  container-type: inline-size;
+  min-width: 0;
+  perspective: 85rem;
+}
+
+.cube-scene[data-direction="-1"] { --turn: -1; }
+.cube-rotor { display: grid; transform-style: preserve-3d; }
+.cube-face { grid-area: 1 / 1; backface-visibility: hidden; }
+.cube-face.outgoing { display: none; }
+
+.cube-controls {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .35rem;
+}
+
+.cube-arrow {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 1px solid #bfc9df;
+  border-radius: .7rem;
+  background: #fffffff0;
+  color: #304876;
+  cursor: pointer;
+  transition: background 180ms ease, border-color 180ms ease;
+}
+
+.cube-arrow:hover { border-color: #7b9aca; background: #f2f8ff; }
+.cube-pages { display: flex; flex-wrap: wrap; justify-content: center; }
+
+.cube-page {
+  display: grid;
+  width: max(24px, 1.55rem);
+  height: 44px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: .4rem;
+  background: transparent;
+  color: #5273a5;
+  cursor: pointer;
+}
+
+.cube-page::before {
+  width: .42rem;
+  height: .42rem;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  transition: width 200ms ease, background 200ms ease;
+  content: '';
+}
+
+.cube-page:hover::before, .cube-page[aria-current="true"]::before { background: currentColor; }
+.cube-page[aria-current="true"]::before { width: .87rem; border-radius: .6rem; color: #31558c; }
+
+@media (max-width: 28rem) {
+  .cube-controls { gap: .12rem; }
+  .cube-page { width: 24px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cube-rotor[data-turn="true"] {
+    animation: cube-quarter-turn 680ms cubic-bezier(.33,.02,.23,1) both;
+  }
+  .cube-rotor[data-turn="true"] .current {
+    transform: rotateY(calc(var(--turn) * 90deg)) translateZ(50cqw);
+  }
+  .cube-face.outgoing { display: grid; transform: translateZ(50cqw); pointer-events: none; }
+}
+
+@keyframes cube-quarter-turn {
+  from { transform: translateZ(-50cqw) rotateY(0deg); }
+  to { transform: translateZ(-50cqw) rotateY(calc(var(--turn) * -90deg)); }
+}
