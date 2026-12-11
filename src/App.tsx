@@ -272,7 +272,17 @@ export function App() {
               {portfolio.skills.map((group) => {
                 const Icon = skillIcons[group.id] ?? Layers3
                 return (
-                  <li className="skill-card" key={group.id}>
+                  <li
+                    className="skill-card"
+                    key={group.id}
+                    onPointerMove={(event) => {
+                      if (event.pointerType !== 'mouse') return
+                      const card = event.currentTarget
+                      const bounds = card.getBoundingClientRect()
+                      card.style.setProperty('--glow-x', `${event.clientX - bounds.left}px`)
+                      card.style.setProperty('--glow-y', `${event.clientY - bounds.top}px`)
+                    }}
+                  >
                     <span className="skill-icon"><Icon size={22} aria-hidden="true" /></span>
                     <h3>{group.title}</h3>
                     {group.tools.length > 0 && (

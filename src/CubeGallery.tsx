@@ -26,10 +26,15 @@ export function CubeGallery({ entries, itemName, faceClass, reserveTallestFace, 
   return (
     <div className="cube-gallery">
       <div className="cube-scene" data-direction={selection.direction}>
-        <div className="cube-rotor" key={active.id} data-turn={Boolean(previous)} data-reserve-height={reserveTallestFace || undefined}>
-          {reserveTallestFace && entries.filter((entry) => entry !== active && entry !== previous).map((entry) => (
-            <article className={`cube-face inactive ${faceClass}`} key={entry.id} inert aria-hidden="true">{renderEntry(entry)}</article>
-          ))}
+        {/* Keep the grid row sized while React replaces the animated rotor. */}
+        {reserveTallestFace && (
+          <div className="cube-sizer" inert aria-hidden="true">
+            {entries.map((entry) => (
+              <article className={`cube-face ${faceClass}`} key={entry.id}>{renderEntry(entry)}</article>
+            ))}
+          </div>
+        )}
+        <div className="cube-rotor" key={active.id} data-turn={Boolean(previous)}>
           {previous && (
             <article className={`cube-face outgoing ${faceClass}`} inert aria-hidden="true">{renderEntry(previous)}</article>
           )}

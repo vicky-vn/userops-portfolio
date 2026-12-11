@@ -10,23 +10,23 @@ export function PointerTrail() {
     const surface = layer.current
     if (!surface) return
 
-    const enabled = window.matchMedia('(any-hover: hover) and (any-pointer: fine) and (prefers-reduced-motion: no-preference)')
+    const enabled = window.matchMedia('(prefers-reduced-motion: no-preference)')
     let next = 0
     let lastTime = -Infinity
     let lastX = 0
     let lastY = 0
 
-    function move(event: PointerEvent) {
-      if (event.pointerType !== 'mouse' || event.buttons || document.hidden) return
+    function emit(x: number, y: number) {
+      if (document.hidden) return
       const now = performance.now()
-      const dx = event.clientX - lastX
-      const dy = event.clientY - lastY
+      const dx = x - lastX
+      const dy = y - lastY
       if (now - lastTime < 30 || (now - lastTime < 400 && Math.hypot(dx, dy) < 8)) return
       const spark = surface?.children[next % sparkCount] as HTMLElement | undefined
       if (!spark?.animate) return
       spark.getAnimations().forEach((animation) => animation.cancel())
-      spark.style.left = `${event.clientX}px`
-      spark.style.top = `${event.clientY}px`
+      spark.style.left = `${x}px`
+      spark.style.top = `${y}px`
       spark.style.color = sparkColors[next % sparkColors.length]
       const drift = next % 2 === 0 ? 8 : -8
       spark.animate([
@@ -36,18 +36,34 @@ export function PointerTrail() {
       ], { duration: 480, easing: 'ease-out' })
       next++
       lastTime = now
-      lastX = event.clientX
-      lastY = event.clientY
+      lastX = x
+      lastY = y
+    }
+
+    function move(event: PointerEvent) {
+      if (event.pointerType === 'mouse' && !event.buttons) emit(event.clientX, event.clientY)
+    }
+
+    function touch(event: TouchEvent) {
+      if (event.touches.length === 1) {
+        const finger = event.touches[0]
+        emit(finger.clientX, finger.clientY)
+      }
     }
 
     function stop() {
       window.removeEventListener('pointermove', move)
+      window.removeEventListener('touchstart', touch)
+      window.removeEventListener('touchmove', touch)
       surface?.getAnimations({ subtree: true }).forEach((animation) => animation.cancel())
     }
 
     function sync() {
       stop()
-      if (enabled.matches) window.addEventListener('pointermove', move, { passive: true })
+      if (!enabled.matches) return
+      window.addEventListener('pointermove', move, { passive: true })
+      window.addEventListener('touchstart', touch, { passive: true })
+      window.addEventListener('touchmove', touch, { passive: true })
     }
 
     sync()

@@ -81,11 +81,20 @@
   .certification-showcase { grid-template-columns: minmax(0, 1fr); gap: .85rem; }
   .certification-emblem { width: 3rem; }
   .certification-emblem::before { inset: -.22rem; }
-  .certification-face { min-height: 11.5rem; }
+  .certification-face { min-height: 11.5rem; align-items: start; }
+  .certification-copy { align-self: stretch; grid-template-rows: auto auto 1fr; }
+  .certification-copy .entry-links { align-self: end; }
+  .certification-meta { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
+  .certification-showcase .cube-scene { perspective: none; }
+  .certification-showcase .cube-rotor { transform-style: flat; }
 }
 
 @media (max-width: 28rem) {
-  .certification-face { grid-template-columns: minmax(0, 1fr); align-content: start; gap: .7rem; min-height: 16.5rem; }
+  .certification-face { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; gap: .7rem; min-height: 16.5rem; }
+}
+
+@media (max-width: 22rem) {
+  .certification-meta { min-block-size: 2lh; align-content: start; }
 }
 
 @media (max-width: 45rem) and (prefers-reduced-motion: no-preference) {

@@ -8,13 +8,15 @@
 }
 
 .cube-scene[data-direction="-1"] { --turn: -1; }
+.cube-scene:has(> .cube-sizer) { display: grid; }
 .cube-rotor { display: grid; transform-style: preserve-3d; }
 .cube-face { grid-area: 1 / 1; backface-visibility: hidden; }
 .cube-face.outgoing { display: none; visibility: hidden; }
-.cube-face.inactive { visibility: hidden; }
-.cube-rotor[data-reserve-height] .outgoing { display: grid; }
+.cube-sizer, .cube-rotor { grid-area: 1 / 1; }
+.cube-sizer { display: grid; visibility: hidden; }
 
 .cube-controls {
+  touch-action: manipulation;
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
