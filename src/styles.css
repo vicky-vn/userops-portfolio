@@ -793,7 +793,7 @@ button:focus-visible, a:focus-visible, summary:focus-visible {
   transition: transform 260ms cubic-bezier(.19,.7,.3,1.25);
 }
 
-#projects .scan-gallery {
+#projects .cube-gallery {
   max-width: 48rem;
   margin-inline: auto;
 }
@@ -807,7 +807,6 @@ button:focus-visible, a:focus-visible, summary:focus-visible {
   border-radius: .7rem;
   background: var(--surface);
   overflow-wrap: anywhere;
-  transition: transform 260ms ease, box-shadow 260ms ease, border-color 260ms ease;
 }
 
 .entry-heading {

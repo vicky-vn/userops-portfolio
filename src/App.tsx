@@ -19,7 +19,7 @@ import type { LucideIcon } from 'lucide-react'
 import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react'
 import type { ReactNode } from 'react'
 import { AboutContent } from './AboutContent'
-import { ScanGallery } from './ScanGallery'
+import { CubeGallery } from './CubeGallery'
 import { Certifications } from './Certifications'
 import { fullName, initials, portfolio, publicFileUrl } from './data/portfolio'
 import type { PortfolioEntry } from './data/portfolio'
@@ -191,7 +191,7 @@ function Projects({ entries }: { entries: PortfolioEntry[] }) {
   if (!entries.length) return <p className="empty-state">Projects coming soon.</p>
 
   return (
-    <ScanGallery
+    <CubeGallery
       entries={entries}
       itemName="project"
       faceClass="entry"

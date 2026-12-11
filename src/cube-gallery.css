@@ -1,8 +1,8 @@
-.scan-gallery { display: grid; min-width: 0; gap: 1.05rem; }
-.gallery-scene, .gallery-sizer { display: grid; min-width: 0; }
-.gallery-scene > *, .gallery-sizer > * { grid-area: 1 / 1; }
+.cube-gallery { display: grid; min-width: 0; gap: 1.05rem; }
+.gallery-scene, .gallery-sizer, .gallery-cube { display: grid; min-width: 0; }
+.gallery-scene > *, .gallery-sizer > *, .gallery-cube > * { grid-area: 1 / 1; }
 .gallery-sizer { visibility: hidden; }
-#projects .gallery-scene .entry { display: flex; flex-direction: column; }
+#projects .gallery-scene .entry:not(.gallery-outgoing) { display: flex; flex-direction: column; }
 #projects .entry-links { order: 1; margin-top: auto; }
 
 .gallery-controls {
@@ -59,40 +59,44 @@
   .gallery-page { width: 24px; }
 }
 
+.gallery-outgoing { display: none; }
+
 @media (prefers-reduced-motion: no-preference) {
-  .entry[data-scan="true"] {
-    --scan-duration: 240ms;
+  .gallery-scene {
+    --turn-direction: 1;
+    --turn-duration: 320ms;
+    container-type: inline-size;
+    perspective: 1100px;
+  }
+
+  .gallery-scene[data-direction="-1"] { --turn-direction: -1; }
+
+  .gallery-cube[data-turning="true"] {
+    transform-style: preserve-3d;
+    animation: gallery-quarter-turn var(--turn-duration) cubic-bezier(.25,.7,.3,1) both;
+  }
+
+  .gallery-cube[data-turning="true"] > article {
     position: relative;
-    animation: project-reveal var(--scan-duration) ease-out;
+    backface-visibility: hidden;
   }
-  [data-scan="true"] .certification-badge {
-    --scan-duration: 180ms;
-    position: relative;
-    overflow: hidden;
-    animation: badge-glow var(--scan-duration) ease-out;
+
+  .gallery-cube[data-turning="true"] .gallery-outgoing {
+    display: grid;
+    transform: translateZ(50cqw);
   }
-  .entry[data-scan="true"]::after,
-  [data-scan="true"] .certification-badge::after {
-    position: absolute;
-    inset-block: 0;
-    left: 0;
-    width: 2px;
-    background: var(--accent);
-    pointer-events: none;
-    opacity: 0;
-    content: '';
-    animation: gallery-scan var(--scan-duration) ease-out;
+
+  #projects .gallery-cube[data-turning="true"] .gallery-outgoing {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .gallery-cube[data-turning="true"] .gallery-current {
+    transform: rotateY(calc(var(--turn-direction) * 90deg)) translateZ(50cqw);
   }
 }
-@keyframes project-reveal {
-  from { clip-path: inset(0 100% 0 0); }
-  to { clip-path: inset(0); }
-}
-@keyframes gallery-scan {
-  from { left: 0; opacity: .9; }
-  85% { opacity: 1; }
-  to { left: calc(100% - 2px); opacity: 0; }
-}
-@keyframes badge-glow {
-  60% { box-shadow: inset 0 0 0 2px var(--accent); }
+
+@keyframes gallery-quarter-turn {
+  from { transform: translateZ(-50cqw) rotateY(0deg); }
+  to { transform: translateZ(-50cqw) rotateY(calc(var(--turn-direction) * -90deg)); }
 }

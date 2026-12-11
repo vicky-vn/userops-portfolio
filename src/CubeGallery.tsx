@@ -1,7 +1,7 @@
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { useState, type ReactNode } from 'react'
 import type { PortfolioEntry } from './data/portfolio'
-import './scan-gallery.css'
+import './cube-gallery.css'
 
 type GalleryProps = {
   entries: PortfolioEntry[]
@@ -10,28 +10,47 @@ type GalleryProps = {
   renderEntry: (entry: PortfolioEntry) => ReactNode
 }
 
-export function ScanGallery({ entries, itemName, faceClass, renderEntry }: GalleryProps) {
-  const [selection, setSelection] = useState({ index: 0, changed: false })
+export function CubeGallery({ entries, itemName, faceClass, renderEntry }: GalleryProps) {
+  const [selection, setSelection] = useState({ index: 0, previous: -1, direction: 1 })
   const count = entries.length
   if (!count) return null
   const activeIndex = selection.index % count
   const active = entries[activeIndex]
+  const outgoing = entries[selection.previous]
 
   function move(direction: number) {
-    setSelection(({ index }) => ({ index: (index + count + direction) % count, changed: true }))
+    setSelection(({ index }) => ({
+      index: (index + count + direction) % count,
+      previous: index,
+      direction,
+    }))
   }
 
   return (
-    <div className="scan-gallery">
-      <div className="gallery-scene">
+    <div className="cube-gallery">
+      <div className="gallery-scene" data-direction={selection.direction}>
         <div className="gallery-sizer" inert aria-hidden="true">
           {entries.map((entry) => (
             <article className={faceClass} key={entry.id}>{renderEntry(entry)}</article>
           ))}
         </div>
-        <article className={faceClass} key={active.id} data-scan={selection.changed}>
-          {renderEntry(active)}
-        </article>
+        <div
+          className="gallery-cube"
+          key={active.id}
+          data-turning={Boolean(outgoing)}
+          onAnimationEnd={(event) => {
+            if (event.target === event.currentTarget && event.animationName === 'gallery-quarter-turn') {
+              setSelection((current) => ({ ...current, previous: -1 }))
+            }
+          }}
+        >
+          {outgoing && (
+            <article className={`gallery-outgoing ${faceClass}`} inert aria-hidden="true">
+              {renderEntry(outgoing)}
+            </article>
+          )}
+          <article className={`gallery-current ${faceClass}`}>{renderEntry(active)}</article>
+        </div>
       </div>
       <span className="visually-hidden" role="status">{activeIndex + 1} of {count}. {active.title}</span>
       {count > 1 && (
@@ -57,7 +76,9 @@ export function ScanGallery({ entries, itemName, faceClass, renderEntry }: Galle
                 aria-label={`Show ${entry.title}`}
                 aria-current={index === activeIndex ? 'true' : undefined}
                 title={entry.title}
-                onClick={() => { if (index !== activeIndex) setSelection({ index, changed: true }) }}
+                onClick={() => {
+                  if (index !== activeIndex) setSelection({ index, previous: activeIndex, direction: index > activeIndex ? 1 : -1 })
+                }}
               />
             ))}
           </div>
