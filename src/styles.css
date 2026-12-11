@@ -656,6 +656,10 @@ button:focus-visible, a:focus-visible, summary:focus-visible {
   color: var(--ink);
 }
 
+.about-greeting .rotating-text > span:first-child:not(:only-child) {
+  color: var(--accent);
+}
+
 .profile-portrait {
   display: grid;
   width: min(100%, 16.75rem);
