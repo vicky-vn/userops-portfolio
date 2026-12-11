@@ -39,12 +39,11 @@ type Portfolio = {
 export const portfolio: Portfolio = {
   name: { first: 'Vignesh', last: 'Natarajan', nickname: 'Vin' },
   profilePicture: { file: 'vignesh-natarajan.jpg', alt: 'Portrait of Vignesh Natarajan' },
-  roles: ['Software Developer', 'AI UserOps SME', 'Agentic AI'],
-  headline: 'Enterprise AI support and issue resolution.',
+  roles: ['AI UserOps SME', 'Software Developer - AI & Data Solutions'],
+  headline: '5x Microsoft Certified | 1x AWS Certified',
   about: [
-    'I’m a software developer with data engineering experience, including building REST APIs and ETL pipelines. I currently work at Accenture as an AI UserOps subject matter expert (SME).',
-    'I help enterprise customers troubleshoot API, authentication, and performance issues in AI products. I work with engineering to reproduce issues and verify fixes.',
-    'I hold five Microsoft certifications and one AWS certification.',
+    'I’ve worked with Fortune 500 companies including Accenture and Cognizant across software development, data engineering, and enterprise AI. I’m currently an AI UserOps subject matter expert at Accenture.',
+    'I’m comfortable moving between customer conversations, hands-on development, and technical investigations. I work with teams to understand what people need and turn that into better tools, workflows, and product experiences.',
   ],
   skills: [
     {
@@ -126,7 +125,7 @@ export const portfolio: Portfolio = {
     },
     {
       id: 'cognizant-intern',
-      title: 'Data Engineering Intern',
+      title: 'Data Analyst Intern',
       organization: 'Cognizant',
       icon: 'organizations/cognizant.png',
       period: 'Feb 2020 – Jun 2020',
@@ -230,7 +229,7 @@ export const portfolio: Portfolio = {
       links: [{ label: 'View credential', href: 'https://www.credly.com/badges/f2c921ea-a486-4f74-bec6-4f8e6d08ed0c/public_url' }],
     },
   ],
-  resume: { file: 'vicky_data_engineer_resume.pdf' },
+  resume: { file: 'Vignesh_Natarajan_Resume.pdf' },
   contact: {
     email: 'vikky33.nv@gmail.com',
     links: [

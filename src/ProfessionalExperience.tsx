@@ -54,7 +54,9 @@ export function ProfessionalExperience({ entries }: { entries: PortfolioEntry[] 
             >
               <span className="experience-role-copy">
                 {entry.icon ? (
-                  <img className="experience-role-logo" src={publicFileUrl(entry.icon)} alt={entry.organization ?? ''} width={112} height={32} loading="lazy" />
+                  <span className="experience-role-logo">
+                    <img src={publicFileUrl(entry.icon)} alt={entry.organization ?? ''} loading="lazy" />
+                  </span>
                 ) : entry.organization && <span className="experience-role-company">{entry.organization}</span>}
                 <strong>{entry.title}</strong>
               </span>
