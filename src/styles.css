@@ -494,7 +494,7 @@ button:focus-visible, a:focus-visible, summary:focus-visible {
 .rotating-text > span:first-child { opacity: 1; }
 
 .hero h1 {
-  color: #253250;
+  color: #17233b;
   font-size: clamp(3.1rem, 7.1vw, 6.75rem);
   font-weight: 720;
   line-height: .97;
@@ -530,15 +530,24 @@ button:focus-visible, a:focus-visible, summary:focus-visible {
 }
 
 .hero-name-light-teal {
-  background-image: linear-gradient(108deg, transparent 12%, #08616d 26%, #00867e 43%, #8fffe8 50%, #00877e 58%, #075869 74%, transparent 88%);
+  background-image: linear-gradient(108deg, transparent 12%, #007e88 25%, #12cfc1 41%, #ecfffa 50%, #13c9bd 59%, #007783 75%, transparent 88%);
   filter: drop-shadow(0 0 .045em #00ac9bc0) drop-shadow(0 0 .14em #21cdbd77);
   animation: hero-name-teal-sweep var(--orbit-teal-cycle) var(--orbit-teal-offset) linear infinite;
 }
 
 .hero-name-light-blue {
-  background-image: linear-gradient(108deg, transparent 12%, #1843a4 26%, #256ded 43%, #b2e5ff 50%, #2465e5 58%, #183aa0 74%, transparent 88%);
+  background-image: linear-gradient(108deg, transparent 12%, #195bc6 25%, #4fabff 41%, #eefaff 50%, #51acff 59%, #205ac2 75%, transparent 88%);
   filter: drop-shadow(0 0 .045em #387affc0) drop-shadow(0 0 .14em #559bff77);
   animation: hero-name-blue-sweep var(--orbit-blue-cycle) var(--orbit-blue-offset) linear infinite;
+}
+
+[data-theme="light"] .hero h1 { letter-spacing: -.065em; }
+[data-theme="light"] .hero-name-letter {
+  color: #006579;
+}
+
+[data-theme="light"] .hero-name-light {
+  -webkit-text-stroke: .018em #075368;
 }
 
 /* Peak each name sweep as its marker crosses the top of the tilted ring. */
