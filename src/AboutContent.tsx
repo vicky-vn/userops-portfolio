@@ -1,14 +1,16 @@
 import { useState } from 'react'
 import { fullName, initials, portfolio, profilePictureUrl } from './data/portfolio'
 import { RotatingText } from './RotatingText'
+import { useRevealOnScroll } from './useRevealOnScroll'
 
 const greetingNames = [...new Set([portfolio.name.nickname, portfolio.name.first].filter(Boolean))]
 
 function ProfilePortrait() {
   const [failedSource, setFailedSource] = useState('')
+  const { ref, revealed } = useRevealOnScroll<HTMLElement>()
 
   return (
-    <figure className="profile-portrait">
+    <figure className="profile-portrait" ref={ref} data-revealed={revealed}>
       {profilePictureUrl && profilePictureUrl !== failedSource ? (
         <img
           src={profilePictureUrl}

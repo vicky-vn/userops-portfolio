@@ -59,6 +59,17 @@
 }
 
 .diploma-logo[src$="/srm-institute.png"] { object-fit: cover; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .education-diplomas[data-revealed="true"] .education-diploma::before {
+    animation: diploma-frame-in 680ms var(--step-delay) ease-out backwards;
+  }
+}
+
+@keyframes diploma-frame-in {
+  from { clip-path: inset(0 50%); opacity: .2; }
+  to { clip-path: inset(0); opacity: 1; }
+}
 .diploma-title { display: grid; gap: .38rem; }
 .diploma-title h3 { max-width: 28ch; font-size: clamp(1.25rem, 2.6vw, 1.8rem); line-height: 1.13; letter-spacing: -.04em; }
 .diploma-title p, .education-diploma .entry-description { color: var(--muted); line-height: 1.5; }

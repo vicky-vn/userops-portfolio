@@ -87,6 +87,27 @@ button:focus-visible, a:focus-visible, summary:focus-visible {
   gap: 1rem;
 }
 
+@supports (animation-timeline: scroll(root block)) {
+  @media (prefers-reduced-motion: no-preference) {
+    .site-header::after {
+      position: absolute;
+      inset: auto 0 0;
+      height: 2px;
+      background: linear-gradient(90deg, #55b8c4, #9282d9);
+      transform-origin: left;
+      pointer-events: none;
+      content: '';
+      animation: reading-progress linear both;
+      animation-timeline: scroll(root block);
+    }
+  }
+}
+
+@keyframes reading-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
 .brand {
   display: inline-flex;
   min-height: 44px;
@@ -701,6 +722,17 @@ button:focus-visible, a:focus-visible, summary:focus-visible {
   object-position: 30% 37%;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .profile-portrait[data-revealed="true"] img {
+    animation: portrait-develop 650ms ease-out;
+  }
+}
+
+@keyframes portrait-develop {
+  from { filter: saturate(.25); opacity: .65; clip-path: inset(4% round .75rem); }
+  to { filter: saturate(1); opacity: 1; clip-path: inset(0 round .75rem); }
+}
+
 .profile-portrait-placeholder {
   display: grid;
   align-content: center;
@@ -885,6 +917,17 @@ button:focus-visible, a:focus-visible, summary:focus-visible {
 .entry-disclosure[open] summary svg { transform: rotate(180deg); }
 .entry-disclosure .entry-highlights { margin-bottom: .25rem; }
 
+@media (prefers-reduced-motion: no-preference) {
+  .entry-disclosure[open] .entry-highlights {
+    animation: details-arrive 220ms ease-out;
+  }
+}
+
+@keyframes details-arrive {
+  from { opacity: .6; transform: translateY(-.3rem); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
 .pointer-trail { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 100; }
 .pointer-trail i {
   position: absolute;
@@ -1000,6 +1043,15 @@ button:focus-visible, a:focus-visible, summary:focus-visible {
   .site-nav.is-open { display: block; }
   .site-nav ul { display: grid; gap: .2rem; }
   .site-nav a { padding-inline: .6rem; }
+}
+
+@media (max-width: 68rem) and (prefers-reduced-motion: no-preference) {
+  .site-nav.is-open { animation: menu-unfold 200ms cubic-bezier(.2,.7,.3,1); }
+}
+
+@keyframes menu-unfold {
+  from { clip-path: inset(0 0 85%); opacity: .72; }
+  to { clip-path: inset(0); opacity: 1; }
 }
 
 @media (max-width: 49rem) {
