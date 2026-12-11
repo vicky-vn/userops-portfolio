@@ -1,5 +1,5 @@
 import { Award, Trophy } from 'lucide-react'
-import { CubeGallery } from './CubeGallery'
+import { ScanGallery } from './ScanGallery'
 import { publicFileUrl } from './data/portfolio'
 import type { PortfolioEntry } from './data/portfolio'
 import { EntryDetails } from './EntryDetails'
@@ -29,11 +29,10 @@ export function Certifications({ entries }: { entries: PortfolioEntry[] }) {
   return (
     <div className="certification-showcase">
       <div className="certification-emblem" aria-hidden="true"><Trophy /></div>
-      <CubeGallery
+      <ScanGallery
         entries={entries}
         itemName="certification"
         faceClass="certification-face"
-        reserveTallestFace
         renderEntry={(entry) => <CredentialFace entry={entry} />}
       />
     </div>

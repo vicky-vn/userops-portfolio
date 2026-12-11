@@ -135,14 +135,14 @@
 }
 [data-theme="dark"] .certification-emblem svg { filter: none; }
 [data-theme="dark"] .certification-badge { box-shadow: none; }
-[data-theme="dark"] .cube-arrow {
+[data-theme="dark"] .gallery-arrow {
   background: var(--dark-raised);
   border-color: var(--glass-edge);
   color: var(--ink);
 }
-[data-theme="dark"] .cube-arrow:hover { background: var(--dark-hover); }
-[data-theme="dark"] .cube-page,
-[data-theme="dark"] .cube-page[aria-current="true"]::before { color: #b8c4ff; }
+[data-theme="dark"] .gallery-arrow:hover { background: var(--dark-hover); }
+[data-theme="dark"] .gallery-page,
+[data-theme="dark"] .gallery-page[aria-current="true"]::before { color: #b8c4ff; }
 
 [data-theme="dark"] .contact-links .contact-icon {
   background: var(--dark-raised);

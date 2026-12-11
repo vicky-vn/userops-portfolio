@@ -832,7 +832,7 @@ button:focus-visible, a:focus-visible, summary:focus-visible {
   transition: transform 260ms cubic-bezier(.19,.7,.3,1.25);
 }
 
-#projects .cube-gallery {
+#projects .scan-gallery {
   max-width: 48rem;
   margin-inline: auto;
 }

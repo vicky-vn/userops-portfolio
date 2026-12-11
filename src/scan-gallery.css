@@ -1,0 +1,99 @@
+.scan-gallery { display: grid; min-width: 0; gap: 1.05rem; }
+.gallery-scene, .gallery-sizer { display: grid; min-width: 0; }
+.gallery-scene > *, .gallery-sizer > * { grid-area: 1 / 1; }
+.gallery-sizer { visibility: hidden; }
+#projects .gallery-scene .entry { display: flex; flex-direction: column; }
+#projects .entry-links { order: 1; margin-top: auto; }
+
+.gallery-controls {
+  touch-action: manipulation;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .35rem;
+}
+
+.gallery-arrow {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 1px solid #bfc9df;
+  border-radius: .7rem;
+  background: #fffffff0;
+  color: #304876;
+  cursor: pointer;
+  transition: background 180ms ease, border-color 180ms ease;
+}
+
+.gallery-arrow:hover { border-color: #7b9aca; background: #f2f8ff; }
+.gallery-pages { display: flex; flex-wrap: wrap; justify-content: center; }
+
+.gallery-page {
+  display: grid;
+  width: max(24px, 1.55rem);
+  height: 44px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: .4rem;
+  background: transparent;
+  color: #5273a5;
+  cursor: pointer;
+}
+
+.gallery-page::before {
+  width: .42rem;
+  height: .42rem;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  transition: width 200ms ease, background 200ms ease;
+  content: '';
+}
+
+.gallery-page:hover::before, .gallery-page[aria-current="true"]::before { background: currentColor; }
+.gallery-page[aria-current="true"]::before { width: .87rem; border-radius: .6rem; color: #31558c; }
+
+@media (max-width: 28rem) {
+  .gallery-controls { gap: .12rem; }
+  .gallery-page { width: 24px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .entry[data-scan="true"] {
+    --scan-duration: 240ms;
+    position: relative;
+    animation: project-reveal var(--scan-duration) ease-out;
+  }
+  [data-scan="true"] .certification-badge {
+    --scan-duration: 180ms;
+    position: relative;
+    overflow: hidden;
+    animation: badge-glow var(--scan-duration) ease-out;
+  }
+  .entry[data-scan="true"]::after,
+  [data-scan="true"] .certification-badge::after {
+    position: absolute;
+    inset-block: 0;
+    left: 0;
+    width: 2px;
+    background: #aaffef;
+    box-shadow: 0 0 8px 2px #18cdbb;
+    pointer-events: none;
+    opacity: 0;
+    content: '';
+    animation: gallery-scan var(--scan-duration) ease-out;
+  }
+}
+@keyframes project-reveal {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0); }
+}
+@keyframes gallery-scan {
+  from { left: 0; opacity: .9; }
+  85% { opacity: 1; }
+  to { left: calc(100% - 2px); opacity: 0; }
+}
+@keyframes badge-glow {
+  60% { box-shadow: 0 0 0 2px #42d9c8, 0 0 14px #21cdbd80; }
+}
