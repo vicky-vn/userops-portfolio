@@ -800,11 +800,11 @@ button:focus-visible, a:focus-visible, summary:focus-visible {
 }
 
 .skill-card:active::before { opacity: 1; }
-.skill-card .tags li {
+.tags > li {
   transition: transform 180ms ease, box-shadow 220ms ease, border-color 220ms ease, background-color 220ms ease, color 220ms ease;
 }
 
-.skill-card .tags li:is(:active, [data-pressed]) {
+.tags > li:is(:active, [data-pressed]) {
   color: white;
   background-color: #5b3c8a;
   border-color: #b79de1;
@@ -983,7 +983,7 @@ button:focus-visible, a:focus-visible, summary:focus-visible {
 
 @media (hover: hover) and (pointer: fine) {
   .skill-card:hover::before { opacity: 1; }
-  .skill-card .tags li:hover {
+  .tags > li:hover {
     color: white;
     background-color: #5b3c8a;
     border-color: #b79de1;
@@ -1003,7 +1003,7 @@ button:focus-visible, a:focus-visible, summary:focus-visible {
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .button:hover, .contact-icon:hover { transform: translateY(-3px); }
   .skill-card:hover { transform: translateY(-4px); }
-  .skill-card .tags li:hover { transform: translateY(-2px) scale(1.06); }
+  .tags > li:hover { transform: translateY(-2px) scale(1.06); }
   .skill-card:hover .skill-icon { transform: translateY(-2px) scale(1.09) rotate(-5deg); }
   .profile-portrait:hover { transform: translateY(-4px) rotate(-1deg); }
 }

@@ -1,3 +1,4 @@
+import { TagList } from './TagList'
 import { ArrowUpRight, ChevronDown } from 'lucide-react'
 import type { PortfolioEntry } from './data/portfolio'
 import { SiteLink } from './SiteLink'
@@ -13,7 +14,7 @@ export function EntryDetails({ entry, collapseHighlights = false }: { entry: Por
     <>
       {entry.description && <p className="entry-description">{entry.description}</p>}
       {!collapseHighlights && highlights}
-      {!!entry.tags?.length && <ul className="tags">{entry.tags.map((tag) => <li key={tag}>{tag}</li>)}</ul>}
+      {!!entry.tags?.length && <TagList tags={entry.tags} />}
       {!!entry.links?.length && (
         <ul className="entry-links">
           {entry.links.map((link) => (

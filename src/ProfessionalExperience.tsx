@@ -1,3 +1,4 @@
+import { TagList } from './TagList'
 import { ArrowUpRight, BriefcaseBusiness, Check, X } from 'lucide-react'
 import { useId, useLayoutEffect, useRef, useState } from 'react'
 import type { CSSProperties } from 'react'
@@ -108,9 +109,7 @@ export function ProfessionalExperience({ entries }: { entries: PortfolioEntry[] 
               {!!selected.tags?.length && (
                 <div className="experience-tools">
                   <span aria-hidden="true">[</span>
-                  <ul className="tags" aria-label="Tools">
-                    {selected.tags.map((tag) => <li key={tag}>{tag}</li>)}
-                  </ul>
+                  <TagList tags={selected.tags} label="Tools" />
                   <span aria-hidden="true">]</span>
                 </div>
               )}

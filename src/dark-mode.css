@@ -71,7 +71,7 @@
   box-shadow: inset 0 1px 0 var(--glass-shine), .45rem .5rem 0 #2b223d, .45rem .5rem 0 1px var(--glass-edge), var(--dark-shadow);
 }
 
-[data-theme="dark"] :is(.skill-icon, .project-mark, .portrait-initials, .diploma-seal, .tags li) {
+[data-theme="dark"] :is(.skill-icon, .project-mark, .portrait-initials, .diploma-seal, :where(.tags li)) {
   background: var(--dark-raised);
   color: var(--accent);
   border-color: var(--glass-edge);
