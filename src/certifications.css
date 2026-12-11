@@ -87,3 +87,17 @@
 @media (max-width: 28rem) {
   .certification-face { grid-template-columns: minmax(0, 1fr); align-content: start; gap: .7rem; min-height: 16.5rem; }
 }
+
+@media (max-width: 45rem) and (prefers-reduced-motion: no-preference) {
+  .certification-showcase .cube-rotor[data-turn="true"] { animation: none; }
+  .certification-showcase .cube-rotor[data-turn="true"] .current {
+    transform: none;
+    animation: certification-fade-in 180ms ease-out both;
+  }
+  .certification-showcase .cube-face.outgoing { visibility: hidden; }
+}
+
+@keyframes certification-fade-in {
+  from { opacity: .65; }
+  to { opacity: 1; }
+}

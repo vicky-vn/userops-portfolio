@@ -29,7 +29,13 @@ export function Certifications({ entries }: { entries: PortfolioEntry[] }) {
   return (
     <div className="certification-showcase">
       <div className="certification-emblem" aria-hidden="true"><Trophy /></div>
-      <CubeGallery entries={entries} itemName="certification" faceClass="certification-face" renderEntry={(entry) => <CredentialFace entry={entry} />} />
+      <CubeGallery
+        entries={entries}
+        itemName="certification"
+        faceClass="certification-face"
+        reserveTallestFace
+        renderEntry={(entry) => <CredentialFace entry={entry} />}
+      />
     </div>
   )
 }

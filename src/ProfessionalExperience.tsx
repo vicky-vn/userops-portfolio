@@ -3,6 +3,7 @@ import { useId, useLayoutEffect, useRef, useState } from 'react'
 import type { CSSProperties } from 'react'
 import { publicFileUrl } from './data/portfolio'
 import type { PortfolioEntry } from './data/portfolio'
+import { SiteLink } from './SiteLink'
 import { useRevealOnScroll } from './useRevealOnScroll'
 import './timeline.css'
 import './experience.css'
@@ -19,6 +20,7 @@ export function ProfessionalExperience({ entries }: { entries: PortfolioEntry[] 
     const overlay = dialog.current
     if (!selected || !overlay || overlay.open) return
     overlay.showModal()
+    overlay.scrollTo({ top: 0, left: 0, behavior: 'instant' })
     closeButton.current?.focus({ preventScroll: true })
   }, [selected])
 
@@ -114,7 +116,7 @@ export function ProfessionalExperience({ entries }: { entries: PortfolioEntry[] 
               )}
               {!!selected.links?.length && (
                 <ul className="entry-links">
-                  {selected.links.map((link) => <li key={link.href}><a href={link.href}>{link.label}</a></li>)}
+                  {selected.links.map((link) => <li key={link.href}><SiteLink href={link.href}>{link.label}</SiteLink></li>)}
                 </ul>
               )}
             </div>

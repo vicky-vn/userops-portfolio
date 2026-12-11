@@ -7,10 +7,11 @@ type GalleryProps = {
   entries: PortfolioEntry[]
   itemName: string
   faceClass: string
+  reserveTallestFace?: boolean
   renderEntry: (entry: PortfolioEntry) => ReactNode
 }
 
-export function CubeGallery({ entries, itemName, faceClass, renderEntry }: GalleryProps) {
+export function CubeGallery({ entries, itemName, faceClass, reserveTallestFace, renderEntry }: GalleryProps) {
   const [selection, setSelection] = useState({ index: 0, previous: -1, direction: 1 })
   const count = entries.length
   if (!count) return null
@@ -25,7 +26,10 @@ export function CubeGallery({ entries, itemName, faceClass, renderEntry }: Galle
   return (
     <div className="cube-gallery">
       <div className="cube-scene" data-direction={selection.direction}>
-        <div className="cube-rotor" key={active.id} data-turn={Boolean(previous)}>
+        <div className="cube-rotor" key={active.id} data-turn={Boolean(previous)} data-reserve-height={reserveTallestFace || undefined}>
+          {reserveTallestFace && entries.filter((entry) => entry !== active && entry !== previous).map((entry) => (
+            <article className={`cube-face inactive ${faceClass}`} key={entry.id} inert aria-hidden="true">{renderEntry(entry)}</article>
+          ))}
           {previous && (
             <article className={`cube-face outgoing ${faceClass}`} inert aria-hidden="true">{renderEntry(previous)}</article>
           )}

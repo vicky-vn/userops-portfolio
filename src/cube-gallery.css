@@ -10,7 +10,9 @@
 .cube-scene[data-direction="-1"] { --turn: -1; }
 .cube-rotor { display: grid; transform-style: preserve-3d; }
 .cube-face { grid-area: 1 / 1; backface-visibility: hidden; }
-.cube-face.outgoing { display: none; }
+.cube-face.outgoing { display: none; visibility: hidden; }
+.cube-face.inactive { visibility: hidden; }
+.cube-rotor[data-reserve-height] .outgoing { display: grid; }
 
 .cube-controls {
   display: grid;
@@ -72,7 +74,7 @@
   .cube-rotor[data-turn="true"] .current {
     transform: rotateY(calc(var(--turn) * 90deg)) translateZ(50cqw);
   }
-  .cube-face.outgoing { display: grid; transform: translateZ(50cqw); pointer-events: none; }
+  .cube-face.outgoing { display: grid; visibility: visible; transform: translateZ(50cqw); pointer-events: none; }
 }
 
 @keyframes cube-quarter-turn {

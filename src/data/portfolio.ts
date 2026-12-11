@@ -42,8 +42,9 @@ export const portfolio: Portfolio = {
   roles: ['Software Developer', 'AI UserOps SME', 'Agentic AI'],
   headline: 'Enterprise AI support and issue resolution.',
   about: [
-    'I help enterprise customers resolve AI product issues. I investigate APIs, authentication, and performance, then give engineering a clear way to reproduce the problem and verify the fix.',
-    'I also build ETL pipelines and modernize analytics workflows, drawing on over three years in Fortune 500 environments.',
+    'I’m a software developer with data engineering experience, including building REST APIs and ETL pipelines. I currently work at Accenture as an AI UserOps subject matter expert (SME).',
+    'I help enterprise customers troubleshoot API, authentication, and performance issues in AI products. I work with engineering to reproduce issues and verify fixes.',
+    'I hold five Microsoft certifications and one AWS certification.',
   ],
   skills: [
     {

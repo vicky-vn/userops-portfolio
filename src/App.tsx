@@ -27,6 +27,7 @@ import { EntryDetails } from './EntryDetails'
 import { Hero } from './Hero'
 import { PointerTrail } from './PointerTrail'
 import { ProfessionalExperience } from './ProfessionalExperience'
+import { SiteLink } from './SiteLink'
 
 const { email, links: contactLinks } = portfolio.contact
 const hasContact = Boolean(email || contactLinks.length)
@@ -231,9 +232,9 @@ function Footer() {
               )}
               {contactLinks.map(({ href, label, icon }) => (
                 <li key={href}>
-                  <a className="contact-icon" href={href} aria-label={label} title={label} target="_blank" rel="noopener noreferrer">
+                  <SiteLink className="contact-icon" href={href} aria-label={label} title={label}>
                     {icon ? <img src={publicFileUrl(icon)} width={23} height={23} alt="" /> : <ExternalLink size={19} aria-hidden="true" />}
-                  </a>
+                  </SiteLink>
                 </li>
               ))}
             </ul>

@@ -1,5 +1,6 @@
 import { ArrowUpRight, ChevronDown } from 'lucide-react'
 import type { PortfolioEntry } from './data/portfolio'
+import { SiteLink } from './SiteLink'
 
 export function EntryDetails({ entry, collapseHighlights = false }: { entry: PortfolioEntry; collapseHighlights?: boolean }) {
   const highlights = entry.highlights?.length ? (
@@ -17,9 +18,9 @@ export function EntryDetails({ entry, collapseHighlights = false }: { entry: Por
         <ul className="entry-links">
           {entry.links.map((link) => (
             <li key={link.href}>
-              <a href={link.href} aria-label={`${link.label} – ${entry.title}`}>
+              <SiteLink href={link.href} aria-label={`${link.label} – ${entry.title}`}>
                 {link.label}<ArrowUpRight size={15} aria-hidden="true" />
-              </a>
+              </SiteLink>
             </li>
           ))}
         </ul>

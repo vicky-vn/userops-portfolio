@@ -62,7 +62,9 @@ html:has(.experience-panel[open]) { overflow: hidden; }
   max-height: calc(100dvh - 2rem);
   margin: auto;
   padding: 0;
-  overflow: auto;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overflow-wrap: anywhere;
   overscroll-behavior: contain;
   border: 1px solid #fff;
   border-radius: 1rem;
@@ -83,8 +85,7 @@ html:has(.experience-panel[open]) { overflow: hidden; }
   inset: 0;
   z-index: -1;
   opacity: 0;
-  background: linear-gradient(118deg, transparent 22%, #ba97ef5b 42%, #ffffffb8 49%, #9db5fb73 54%, transparent 70%);
-  transform: translateX(-115%);
+  background: linear-gradient(118deg, transparent 42%, #ba97ef5b 48%, #ffffffb8 50%, #9db5fb73 52%, transparent 57%) right center / 330% 100% no-repeat;
   pointer-events: none;
   content: '';
 }
@@ -246,9 +247,9 @@ html:has(.experience-panel[open]) { overflow: hidden; }
 }
 
 @keyframes experience-panel-scan {
-  0% { opacity: 0; transform: translateX(-115%); }
+  0% { opacity: 0; background-position: right center; }
   25%, 66% { opacity: 1; }
-  to { opacity: 0; transform: translateX(115%); }
+  to { opacity: 0; background-position: left center; }
 }
 
 @keyframes experience-readout-in {
