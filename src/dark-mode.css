@@ -21,3 +21,6 @@
 
 [data-theme="dark"] .contact-icon img[src$="/github.svg"] { filter: invert(1); }
 [data-theme="dark"] .contact-icon img[src$="/credly.svg"] { filter: brightness(1.5); }
+[data-theme="dark"] .tags li img { filter: brightness(1.65); }
+[data-theme="dark"] .tags li img:is([src$="/linux.svg"], [src$="/flask.svg"], [src$="/curl.svg"]) { filter: brightness(0) invert(1); }
+[data-theme="dark"] .tags li:is(:hover, :active, [data-pressed]) img { filter: brightness(0); }

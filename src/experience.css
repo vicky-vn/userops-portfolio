@@ -5,8 +5,9 @@
 }
 
 .experience-role {
+  position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr);
   align-items: center;
   gap: .55rem;
   width: 100%;
@@ -28,9 +29,10 @@
   background: var(--surface);
 }
 
-.experience-role-copy { display: grid; align-self: stretch; grid-template-rows: auto 1fr auto; gap: .45rem; min-width: 0; }
+.experience-role-copy { display: flex; flex-direction: column; align-self: stretch; gap: .55rem; min-width: 0; }
 .experience-role-copy strong { font-size: .98rem; line-height: 1.23; overflow-wrap: anywhere; }
-.experience-role-skills { color: var(--accent); font-size: .82rem; font-weight: 600; overflow-wrap: anywhere; }
+.experience-achievement { color: var(--muted); font-size: .9rem; line-height: 1.45; }
+.experience-role-skills { margin-top: auto; color: var(--accent); font-size: .82rem; font-weight: 600; overflow-wrap: anywhere; }
 
 .experience-role-company {
   color: var(--muted);
@@ -61,6 +63,9 @@
 .experience-role-logo img[src$="/cognizant.png"] { transform: scale(1.25); }
 
 .experience-role-open {
+  position: absolute;
+  top: 1.55rem;
+  right: .78rem;
   color: var(--accent);
   transition: transform 210ms ease;
 }

@@ -12,10 +12,10 @@ export function RotatingText({ words, playing = true }: { words: string[]; playi
     const slot = 2560 + slide * 2
     const duration = slot * words.length
     const frames: Keyframe[] = [
-      { opacity: 0, transform: 'translateY(100%)', offset: 0, easing: 'cubic-bezier(.2,.75,.3,1)' },
+      { opacity: 0, transform: 'translateY(100%)', offset: 0, easing: 'ease-in-out' },
       { opacity: 1, transform: 'translateY(0)', offset: slide / duration },
-      { opacity: 1, transform: 'translateY(0)', offset: (slot - slide) / duration, easing: 'ease-in' },
-      { opacity: 0, transform: 'translateY(-100%)', offset: slot / duration },
+      { opacity: 1, transform: 'translateY(0)', offset: slot / duration, easing: 'ease-in-out' },
+      { opacity: 0, transform: 'translateY(-100%)', offset: (slot + slide) / duration },
       { opacity: 0, transform: 'translateY(-100%)', offset: 1 },
     ]
 

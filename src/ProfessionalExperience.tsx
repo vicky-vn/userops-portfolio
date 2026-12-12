@@ -59,6 +59,7 @@ export function ProfessionalExperience({ entries }: { entries: PortfolioEntry[] 
                   </span>
                 ) : entry.organization && <span className="experience-role-company">{entry.organization}</span>}
                 <strong>{entry.title}</strong>
+                {entry.achievement && <span className="experience-achievement">{entry.achievement}</span>}
                 {!!entry.tags?.length && (
                   <span className="experience-role-skills">{entry.tags.slice(0, 2).join(' · ')}</span>
                 )}

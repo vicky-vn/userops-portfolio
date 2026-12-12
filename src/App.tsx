@@ -3,11 +3,13 @@ import {
   Activity,
   ArrowUp,
   ChartNoAxesCombined,
+  ChevronDown,
   Cloud,
   CodeXml,
   Database,
   ExternalLink,
   Layers3,
+  MapPin,
   Menu,
   Moon,
   Plug2,
@@ -36,11 +38,11 @@ const hasContact = Boolean(email || contactLinks.length)
 
 const navigation = [
   { id: 'about', label: 'About' },
-  { id: 'technical-skills', label: 'Skills' },
   { id: 'experience', label: 'Experience' },
-  { id: 'education', label: 'Education' },
+  { id: 'technical-skills', label: 'Skills' },
   { id: 'projects', label: 'Projects' },
   { id: 'certifications', label: 'Certifications' },
+  { id: 'education', label: 'Education' },
   ...(hasContact ? [{ id: 'contact', label: 'Contact' }] : []),
 ]
 
@@ -180,10 +182,13 @@ function Header() {
   )
 }
 
-function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
+function Section({ id, title, action, children }: { id: string; title: string; action?: ReactNode; children: ReactNode }) {
   return (
     <section className="portfolio-section" id={id} aria-labelledby={`${id}-title`} tabIndex={-1}>
-      <h2 id={`${id}-title`}>{title}</h2>
+      <div className="section-heading">
+        <h2 id={`${id}-title`}>{title}</h2>
+        {action}
+      </div>
       {children}
     </section>
   )
@@ -243,6 +248,7 @@ function Footer() {
             </ul>
           </nav>
         )}
+        {portfolio.location && <span className="footer-location"><MapPin size={16} aria-hidden="true" />{portfolio.location}</span>}
         <a className="contact-icon footer-top" href="#top" aria-label="Back to top" title="Back to top">
           <ArrowUp size={21} aria-hidden="true" />
         </a>
@@ -252,6 +258,7 @@ function Footer() {
 }
 
 export function App() {
+  const [allSkills, setAllSkills] = useState(false)
   useEffect(() => {
     document.getElementById(window.location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' })
   }, [])
@@ -269,9 +276,26 @@ export function App() {
             <AboutContent />
           </Section>
 
-          <Section id="technical-skills" title="Technical Skills">
+          <Section id="experience" title="Professional Experience">
+            <ProfessionalExperience entries={portfolio.experience} />
+          </Section>
+
+          <Section id="technical-skills" title="Technical Skills" action={
+            portfolio.skills.some(group => group.moreTools?.length) && (
+              <button
+                type="button"
+                className="skills-toggle"
+                aria-controls="skill-groups"
+                aria-expanded={allSkills}
+                onClick={() => setAllSkills(!allSkills)}
+              >
+                {allSkills ? 'Show core skills' : 'Show all skills'}
+                <ChevronDown size={17} aria-hidden="true" />
+              </button>
+            )
+          }>
             {portfolio.skills.length === 0 && <p className="empty-state">Skill details coming soon.</p>}
-            <ul className="skill-grid">
+            <ul className="skill-grid" id="skill-groups">
               {portfolio.skills.map((group) => {
                 const Icon = skillIcons[group.id] ?? Layers3
                 return (
@@ -289,20 +313,12 @@ export function App() {
                     <span className="skill-icon"><Icon size={22} aria-hidden="true" /></span>
                     <h3>{group.title}</h3>
                     {group.tools.length > 0 && (
-                      <TagList tags={group.tools} label="Tools" />
+                      <TagList tags={allSkills ? group.tools.concat(group.moreTools ?? []) : group.tools} label={group.title} />
                     )}
                   </li>
                 )
               })}
             </ul>
-          </Section>
-
-          <Section id="experience" title="Professional Experience">
-            <ProfessionalExperience entries={portfolio.experience} />
-          </Section>
-
-          <Section id="education" title="Education">
-            <Education entries={portfolio.education} />
           </Section>
 
           <Section id="projects" title="Projects">
@@ -313,6 +329,9 @@ export function App() {
             <Certifications entries={portfolio.certifications} />
           </Section>
 
+          <Section id="education" title="Education">
+            <Education entries={portfolio.education} />
+          </Section>
         </div>
       </main>
       <Footer />

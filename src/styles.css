@@ -206,7 +206,7 @@ button:focus-visible, a:focus-visible, summary:focus-visible {
   --orbit-crossed-offset: -8.1s;
   position: relative;
   isolation: isolate;
-  overflow: hidden;
+  overflow: clip;
   border-bottom: 1px solid var(--line);
   background: var(--paper);
 }
@@ -349,8 +349,8 @@ button:focus-visible, a:focus-visible, summary:focus-visible {
 
 .hero-lens-spectrum {
   position: absolute;
-  inset: 12%;
-  mask-image: radial-gradient(closest-side, transparent 89%, black 90%);
+  inset: 5%;
+  mask-image: radial-gradient(closest-side, transparent 95%, black 96%);
   border-radius: 50%;
   background: repeating-conic-gradient(from 0deg, var(--edge) 0deg 1deg, transparent 1deg 10deg);
   animation: hero-orbit-spin 14s -4s linear infinite;
@@ -408,6 +408,29 @@ button:focus-visible, a:focus-visible, summary:focus-visible {
   background: var(--ink);
 }
 
+.hero-network {
+  position: absolute;
+  inset: 20%;
+  width: 60%;
+  color: var(--ink);
+}
+.network-links { stroke: var(--edge); stroke-width: 1.8; }
+.network-signal { stroke: var(--accent); stroke-width: 4; stroke-dasharray: 5 45; }
+.network-node { fill: var(--surface); stroke: var(--edge); stroke-width: 1.5; }
+.network-core {
+  fill: var(--accent);
+  filter: drop-shadow(0 2px 10px color-mix(in srgb, var(--accent) 37%, transparent));
+}
+.network-core + svg { color: var(--on-accent); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .network-signal { animation: network-flow 2.7s linear infinite; }
+  .network-links g:nth-child(even) .network-signal { animation-delay: -1.35s; }
+  .network-links g:nth-child(n + 3) .network-signal { animation-direction: reverse; }
+  .hero[data-playing="false"] :is(.network-signal, .hero-lens-spectrum) { animation-play-state: paused; }
+}
+@keyframes network-flow { to { stroke-dashoffset: -100; } }
+
 @keyframes hero-lens-pulse {
   0%, 17% { opacity: 0; transform: scale(.96); }
   35% { opacity: .7; }
@@ -427,7 +450,7 @@ button:focus-visible, a:focus-visible, summary:focus-visible {
   padding-block: clamp(3.1rem, 7vw, 6rem);
 }
 
-.hero-copy { min-width: 0; max-width: min(100%, 41rem); }
+.hero-copy { min-width: 0; max-width: min(56%, 41rem); }
 
 .hero-roles {
   display: inline-block;
@@ -445,11 +468,12 @@ button:focus-visible, a:focus-visible, summary:focus-visible {
 
 .rotating-text {
   display: grid;
-  overflow: hidden;
+  overflow: clip;
 }
 
 .rotating-text > span {
   grid-area: 1 / 1;
+  align-content: center;
   opacity: 0;
   overflow-wrap: anywhere;
 }
@@ -461,7 +485,7 @@ button:focus-visible, a:focus-visible, summary:focus-visible {
   font-size: clamp(3.1rem, 7.1vw, 6.75rem);
   font-weight: 720;
   line-height: .97;
-  letter-spacing: -.087em;
+  letter-spacing: -.03em;
   overflow-wrap: anywhere;
 }
 
@@ -502,7 +526,6 @@ button:focus-visible, a:focus-visible, summary:focus-visible {
   animation: hero-name-crossed-sweep var(--orbit-crossed-cycle) var(--orbit-crossed-offset) linear infinite;
 }
 
-[data-theme="light"] .hero h1 { letter-spacing: -.065em; }
 [data-theme="light"] .hero-name-letter { color: var(--accent); }
 [data-theme="light"] .hero-name-light { -webkit-text-stroke: .018em var(--accent); }
 
@@ -523,11 +546,33 @@ button:focus-visible, a:focus-visible, summary:focus-visible {
   29%, 100% { opacity: 0; background-position: 100% 50%; }
 }
 
-.hero-headline {
-  max-width: 42ch;
+.hero-focus {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1em;
+  overflow: clip;
   margin-top: .9rem;
+  font-size: clamp(1rem, 1.55vw, 1.25rem);
+  font-weight: 620;
+  line-height: 1.45;
+}
+.hero-focus span { position: relative; }
+/* Separators at the start of a wrapped row fall outside the clipped edge. */
+.hero-focus span + span::before {
+  content: '';
+  position: absolute;
+  width: .2em;
+  height: .2em;
+  border-radius: 50%;
+  background: var(--accent);
+  top: calc(50% - .1em);
+  left: -.6em;
+}
+
+.hero-headline {
+  margin-top: .4rem;
   color: var(--muted);
-  font-size: clamp(1.05rem, 2vw, 1.32rem);
+  font-size: clamp(.88rem, 1.25vw, 1.04rem);
   line-height: 1.5;
 }
 
@@ -599,6 +644,9 @@ button:focus-visible, a:focus-visible, summary:focus-visible {
 }
 
 .tags li {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
   padding: .29rem .51rem;
   border: 1px solid var(--line);
   border-radius: .4rem;
@@ -615,8 +663,16 @@ button:focus-visible, a:focus-visible, summary:focus-visible {
   border-bottom: 1px solid var(--line);
 }
 
-.portfolio-section h2 {
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .4rem 1rem;
   margin-bottom: 1.25rem;
+}
+
+.portfolio-section h2 {
   font-size: clamp(1.65rem, 3.1vw, 2.6rem);
   font-weight: 700;
   line-height: 1.1;
@@ -725,6 +781,23 @@ button:focus-visible, a:focus-visible, summary:focus-visible {
   letter-spacing: -.05em;
 }
 
+.skills-toggle {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  gap: .3rem;
+  padding: .5rem 0;
+  background: transparent;
+  border: 0;
+  color: var(--accent);
+  font-size: .93rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+.skills-toggle:hover { color: var(--accent-hover); }
+.skills-toggle svg { transition: transform .2s ease; }
+.skills-toggle[aria-expanded=true] svg { transform: rotate(180deg); }
+
 .skill-grid {
   display: flex;
   flex-wrap: wrap;
@@ -772,6 +845,7 @@ button:focus-visible, a:focus-visible, summary:focus-visible {
   border-color: var(--accent);
   transition-duration: 0s;
 }
+.tags li:is(:hover, :active, [data-pressed]) img { filter: brightness(0) invert(1); }
 
 .skill-card h3, .entry h3 {
   font-size: 1.15rem;
@@ -912,6 +986,7 @@ button:focus-visible, a:focus-visible, summary:focus-visible {
   padding-block: .65rem;
 }
 
+.footer-location { display: flex; align-items: center; gap: .35rem; }
 .footer-top { margin-inline-start: auto; flex: none; }
 
 .contact-links {
@@ -1010,31 +1085,42 @@ button:focus-visible, a:focus-visible, summary:focus-visible {
 
   .hero-inner {
     min-height: 0;
-    padding-block: 3.65rem clamp(8.75rem, 24vw, 12rem);
+    padding-block: 2.75rem;
   }
 
+  .hero-copy { max-width: 57%; }
   .hero h1 { font-size: clamp(3.25rem, 11vw, 5.65rem); }
   .hero-headline { margin-top: .5rem; }
   .hero-actions { margin-top: 1.35rem; }
-  .hero-cards { top: auto; bottom: -8rem; right: 1rem; width: min(83vw, 35rem); transform: none; }
+  .hero-cards { top: 50%; right: 1rem; width: 50vw; }
   .hero-orbits {
     inset-block-start: 12rem;
     inset-inline-start: calc(var(--gutter) - 6rem);
     width: min(112vw, 31rem);
   }
   .hero-grid { mask-image: radial-gradient(ellipse at 83% 63%, #000 22%, transparent 78%); }
-  .hero-lens {
-    inset-block: auto -2rem;
-    inset-inline-end: -3.4rem;
-    width: min(74vw, 25rem);
-    transform: none;
-  }
+  .hero-lens { width: 44vw; inset-inline-end: 0; }
+}
+
+@media (max-width: 40rem) {
+  .hero-copy { max-width: 100%; }
+  .hero-inner { padding-block: 2rem 12rem; }
+  .hero-lens { width: 15rem; inset: auto 50% -1.5rem auto; transform: translateX(50%); }
+  .hero-cards { width: 22rem; inset: auto 50% -4.25rem auto; transform: translateX(50%); }
+  .hero-orbits { inset-block-start: 8.75rem; width: min(105vw, 23rem); }
+  .footer-inner { flex-wrap: wrap; }
+  .footer-location { order: 1; flex-basis: 100%; }
 }
 
 @media (max-width: 35rem) {
   .about-layout { grid-template-columns: minmax(0, 1fr); }
   .profile-portrait { width: min(100% - .75rem, 14rem); }
   .hero-actions > .button { min-height: 48px; }
+  .skill-card { padding: .75rem; gap: .55rem; }
+  .skill-card h3 { font-size: 1.04rem; }
+  .skill-icon { width: 2rem; height: 2rem; }
+  .skill-card .tags li { padding: .24rem .4rem; }
+  .section-heading:has(.skills-toggle) { margin-bottom: .75rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {

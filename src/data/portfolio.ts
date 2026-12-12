@@ -9,6 +9,7 @@ export type PortfolioEntry = {
   organization?: string
   period?: string
   icon?: string
+  achievement?: string
   description?: string
   highlights?: string[]
   tags?: string[]
@@ -19,12 +20,15 @@ type SkillGroup = {
   id: string
   title: string
   tools: string[]
+  moreTools?: string[]
 }
 
 type Portfolio = {
   name: { first: string; last: string; nickname: string }
   profilePicture: { file: string; alt: string }
   roles: string[]
+  focus: string[]
+  location: string
   headline: string
   about: string[]
   skills: SkillGroup[]
@@ -40,41 +44,50 @@ export const portfolio: Portfolio = {
   name: { first: 'Vignesh', last: 'Natarajan', nickname: 'Vin' },
   profilePicture: { file: 'vignesh-natarajan.jpg', alt: 'Portrait of Vignesh Natarajan' },
   roles: ['AI UserOps SME', 'Software Developer - AI & Data Solutions'],
+  focus: ['Enterprise AI', 'API Diagnostics', 'Software Engineering'],
+  location: 'Ontario, Canada',
   headline: '5x Microsoft Certified | 1x AWS Certified',
   about: [
-    'As an AI UserOps subject matter expert at Accenture, I handle enterprise escalations for a leading AI client. I trace API and authentication failures through application code, SDKs, and logs to isolate the cause and help engineering teams reproduce defects.',
-    'My software engineering experience spans two Fortune 500 companies. At Cognizant, I developed C#/.NET services, fixed integration defects, and optimized SQL Server queries. At Accenture, I built a Python and FastAPI tool that replays failed API requests and analyzes the responses.',
+    'I’m an AI UserOps subject matter expert at Accenture, where I work with a leading AI client to resolve complex technical issues for enterprise customers.',
+    'My engineering experience spans two Fortune 500 companies, Accenture and Cognizant. I’ve built backend services in C#/.NET, optimized SQL queries, and automated API diagnostics with Python.',
+    'I trace failures through code and logs, then work with engineering teams to reproduce defects and help customers understand the next steps.',
   ],
   skills: [
     {
       id: 'languages-frameworks',
-      title: 'Languages & Frameworks',
-      tools: ['Python', 'C#/.NET', 'SQL', 'FastAPI', 'Flask', 'React'],
-    },
-    {
-      id: 'diagnostics-support',
-      title: 'Debugging & Testing',
-      tools: ['Source Code Debugging', 'Log Analysis', 'Root Cause Analysis', 'Defect Reproduction', 'API Integration Testing'],
+      title: 'Software Development',
+      tools: ['Python', 'C#/.NET', 'SQL', 'FastAPI'],
+      moreTools: ['Flask', 'React'],
     },
     {
       id: 'apis-integrations',
-      title: 'APIs & Authentication',
-      tools: ['REST APIs', 'SDK Troubleshooting', 'Request Replay', 'SSO', '2FA', 'Postman', 'cURL'],
+      title: 'APIs & Integrations',
+      tools: ['REST APIs', 'SDKs', 'Authentication', 'SSO'],
+      moreTools: ['Request Replay', '2FA', 'Postman', 'cURL'],
+    },
+    {
+      id: 'diagnostics-support',
+      title: 'Debugging & Diagnostics',
+      tools: ['Source Code Analysis', 'Log Analysis', 'Root Cause Analysis'],
+      moreTools: ['Defect Reproduction', 'SDK Troubleshooting', 'API Integration Testing'],
     },
     {
       id: 'monitoring-userops',
-      title: 'Monitoring & UserOps',
-      tools: ['Grafana', 'Datadog', 'API Latency Analysis', 'Engineering Escalations', 'ServiceNow', 'Jira', 'Salesforce'],
+      title: 'Observability',
+      tools: ['Grafana', 'Datadog', 'API Latency Analysis'],
+      moreTools: ['ServiceNow', 'Jira', 'Salesforce', 'Engineering Escalations'],
     },
     {
       id: 'databases',
       title: 'Databases & SQL',
-      tools: ['SQL Server', 'PostgreSQL', 'MongoDB', 'Stored Procedures', 'CTEs', 'Query Tuning', 'Data Validation'],
+      tools: ['SQL Server', 'PostgreSQL', 'MongoDB', 'Query Tuning'],
+      moreTools: ['Stored Procedures', 'CTEs', 'Data Validation'],
     },
     {
       id: 'cloud-devops',
       title: 'Cloud & DevOps',
-      tools: ['AWS', 'S3', 'IAM', 'Lambda', 'Glue', 'Athena', 'Linux', 'Docker', 'Git', 'GitHub', 'CI/CD', 'Azure DevOps'],
+      tools: ['AWS', 'Azure DevOps', 'Docker', 'Git', 'Linux'],
+      moreTools: ['CI/CD', 'GitHub', 'S3', 'IAM', 'Lambda', 'Glue', 'Athena'],
     },
   ],
 
@@ -85,6 +98,7 @@ export const portfolio: Portfolio = {
       organization: 'Accenture',
       icon: 'organizations/accenture.png',
       period: 'Jan 2026 – Present',
+      achievement: 'Built a Python tool to replay and diagnose failed API requests.',
       description: 'I investigate enterprise escalations involving REST API integrations, authentication, single sign-on (SSO), and application performance on an AI platform.',
       highlights: [
         'Built a Python diagnostic application with FastAPI that replays failed API requests, analyzes responses, and flags errors automatically.',
@@ -100,6 +114,7 @@ export const portfolio: Portfolio = {
       organization: 'University of Windsor',
       icon: 'organizations/university-of-windsor.svg',
       period: 'May 2025 – Aug 2025',
+      achievement: 'Automated data collection from public APIs.',
       description: 'Built a data pipeline and dashboard for Greatlakes Greenhouses Inc. in Ontario.',
       highlights: [
         'Automated data collection from public REST APIs with Python.',
@@ -115,6 +130,7 @@ export const portfolio: Portfolio = {
       organization: 'Cognizant',
       icon: 'organizations/cognizant.png',
       period: 'Jul 2020 – Apr 2023',
+      achievement: 'Helped cut resolution time by 25% with automated validation.',
       description: 'I developed enterprise backend services and resolved integration failures across REST APIs, external systems, and SQL Server.',
       highlights: [
         'Developed REST APIs and implemented business logic in C#/.NET to integrate enterprise applications with external systems.',
@@ -130,6 +146,7 @@ export const portfolio: Portfolio = {
       organization: 'Cognizant',
       icon: 'organizations/cognizant.png',
       period: 'Feb 2020 – Jun 2020',
+      achievement: 'Verified data integrity across 500+ files.',
       description: 'I investigated batch processing failures and validated data migrations across source and target systems.',
       highlights: [
         'Traced failed ETL and batch jobs to schema mismatches and inconsistent data values.',
