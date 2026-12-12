@@ -1,6 +1,7 @@
 import { ArrowUpRight, FileText, GraduationCap, Mail, MapPin, X, Zap } from 'lucide-react'
 import { useRef } from 'react'
 import { fullName, portfolio, profilePictureUrl, publicFileUrl, resumeUrl } from './data/portfolio'
+import type { PortfolioEntry } from './data/portfolio'
 import { SiteLink } from './SiteLink'
 import { TagList } from './TagList'
 import './overview.css'
@@ -8,9 +9,12 @@ import './overview.css'
 const { overview, contact, experience, certifications, education } = portfolio
 const linkedIn = contact.links.find(link => link.label === 'LinkedIn')
 const degree = education[0]
-const employers = new Map<string, string | undefined>()
-for (const { organization, icon } of experience) {
-  if (organization && !employers.get(organization)) employers.set(organization, icon)
+const employers = new Map<string, PortfolioEntry[]>()
+for (const role of experience) {
+  if (!role.organization) continue
+  const roles = employers.get(role.organization)
+  if (roles) roles.push(role)
+  else employers.set(role.organization, [role])
 }
 const stats = [
   { value: overview.years, suffix: '+', label: 'Years of experience' },
@@ -88,11 +92,19 @@ export function CareerOverview() {
             <div className="overview-experience">
               <h3>Experience</h3>
               <ul className="overview-employers">
-                {Array.from(employers, ([organization, icon]) => (
-                  <li key={organization} className="experience-role-logo">
-                    {icon ? <img src={publicFileUrl(icon)} alt={organization} /> : organization}
-                  </li>
-                ))}
+                {Array.from(employers, ([organization, roles]) => {
+                  const icon = roles.find(role => role.icon)?.icon
+                  return (
+                    <li key={organization}>
+                      <span className="experience-role-logo">
+                        {icon ? <img src={publicFileUrl(icon)} alt={organization} /> : organization}
+                      </span>
+                      <ul className="overview-role-titles" aria-label={`Roles at ${organization}`}>
+                        {roles.map(role => <li key={role.id}>{role.title}</li>)}
+                      </ul>
+                    </li>
+                  )
+                })}
               </ul>
             </div>
             <div>

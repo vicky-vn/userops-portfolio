@@ -145,6 +145,13 @@ html:has(.overview[open]) { overflow: hidden; }
   font-weight: 650;
   text-align: center;
 }
+.overview-employers > li { display: grid; align-content: start; gap: .5rem; }
+.overview-role-titles {
+  display: grid;
+  gap: .3rem;
+  list-style: none;
+  font-weight: 600;
+}
 .overview-degree { padding-left: var(--pad); border-left: 1px solid var(--line); }
 .overview-degree svg { color: var(--accent); }
 .overview-actions {
@@ -170,6 +177,8 @@ html:has(.overview[open]) { overflow: hidden; }
 
 @media (max-width: 38rem) {
   .overview-body { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  .overview-employers { grid-template-columns: minmax(0, 1fr); gap: .65rem; }
+  .overview-employers > li { grid-template-columns: minmax(0, 30%) minmax(0, 1fr); align-items: center; gap: .75rem; }
   .overview-degree { padding: 0; border-left: 0; }
 }
 
@@ -188,9 +197,9 @@ html:has(.overview[open]) { overflow: hidden; }
   .overview[open] { animation: overview-expand 360ms cubic-bezier(.2,.78,.26,1) both; }
   .overview[open]::backdrop { animation: overview-fade 280ms ease-out; }
   .overview[open] .overview-counter > span { animation: overview-count 640ms 120ms cubic-bezier(.18,.65,.3,1) backwards; }
-  .overview[open] .overview-employers li { animation: overview-reveal 320ms 160ms ease-out backwards; }
-  .overview[open] .overview-employers li:nth-child(2) { animation-delay: 220ms; }
-  .overview[open] .overview-employers li:nth-child(3) { animation-delay: 280ms; }
+  .overview[open] .overview-employers > li { animation: overview-reveal 320ms 160ms ease-out backwards; }
+  .overview[open] .overview-employers > li:nth-child(2) { animation-delay: 220ms; }
+  .overview[open] .overview-employers > li:nth-child(3) { animation-delay: 280ms; }
 }
 
 @keyframes overview-pulse {
