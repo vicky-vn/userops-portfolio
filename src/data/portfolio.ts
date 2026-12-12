@@ -30,6 +30,11 @@ type Portfolio = {
   focus: string[]
   location: string
   headline: string
+  overview: {
+    years: number
+    fortune500Companies: number
+    expertise: string[]
+  }
   about: string[]
   skills: SkillGroup[]
   experience: PortfolioEntry[]
@@ -47,6 +52,11 @@ export const portfolio: Portfolio = {
   focus: ['Enterprise AI', 'API Diagnostics', 'Software Engineering'],
   location: 'Ontario, Canada',
   headline: '5x Microsoft Certified | 1x AWS Certified',
+  overview: {
+    years: 4,
+    fortune500Companies: 2,
+    expertise: ['Python', 'C#/.NET', 'REST APIs', 'SQL', 'FastAPI', 'Grafana', 'AWS'],
+  },
   about: [
     'I’m an AI UserOps subject matter expert at Accenture, where I work with a leading AI client to resolve complex technical issues for enterprise customers.',
     'My engineering experience spans two Fortune 500 companies, Accenture and Cognizant. I’ve built backend services in C#/.NET, optimized SQL queries, and automated API diagnostics with Python.',

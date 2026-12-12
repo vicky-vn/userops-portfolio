@@ -1,4 +1,5 @@
 import { RotatingText } from './RotatingText'
+import { CareerOverview } from './CareerOverview'
 import { Activity, BrainCircuit, CodeXml, Database, FileDown, FileSearch } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { fullName, portfolio, resumeUrl } from './data/portfolio'
@@ -100,7 +101,7 @@ export function Hero() {
           </p>
           <p className="hero-headline">{portfolio.headline}</p>
           <div className="actions hero-actions">
-            <a className="button button-primary" href="#experience">View experience</a>
+            <CareerOverview />
             {resumeUrl && (
               <div id="resume" className="resume-actions" role="group" aria-label="Résumé">
                 <a className="button button-secondary" href={resumeUrl} aria-label="View résumé PDF" title="View résumé PDF">

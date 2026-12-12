@@ -24,7 +24,7 @@ import type { ReactNode } from 'react'
 import { AboutContent } from './AboutContent'
 import { CubeGallery } from './CubeGallery'
 import { Certifications } from './Certifications'
-import { fullName, initials, portfolio, publicFileUrl } from './data/portfolio'
+import { fullName, portfolio, publicFileUrl } from './data/portfolio'
 import type { PortfolioEntry } from './data/portfolio'
 import { Education } from './Education'
 import { EntryDetails } from './EntryDetails'
@@ -143,7 +143,7 @@ function Header() {
     >
       <div className="shell header-inner">
         <a className="brand" href="#top" onClick={() => setMenuOpen(false)}>
-          <span className="brand-mark" aria-hidden="true">{initials}</span>
+          <img className="brand-mark" src={publicFileUrl('favicon.svg?v=3')} width={36} height={36} alt="" />
           <span>{fullName}</span>
         </a>
         <button
@@ -155,7 +155,7 @@ function Header() {
           onClick={() => setMenuOpen(!menuOpen)}
         >
           {menuOpen ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
-          {menuOpen ? 'Close' : 'Menu'}
+          <span>{menuOpen ? 'Close' : 'Menu'}</span>
         </button>
         <nav
           id="site-navigation"

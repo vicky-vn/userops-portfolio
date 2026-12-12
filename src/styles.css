@@ -117,8 +117,9 @@ button:focus-visible, a:focus-visible, summary:focus-visible {
   flex: 0 1 auto;
   align-items: center;
   gap: .75rem;
-  font-size: .94rem;
+  font-size: 1.03rem;
   font-weight: 680;
+  letter-spacing: -.025em;
   line-height: 1.25;
   text-decoration: none;
 }
@@ -126,18 +127,9 @@ button:focus-visible, a:focus-visible, summary:focus-visible {
 .brand span:last-child { overflow-wrap: anywhere; }
 
 .brand-mark {
-  display: grid;
   flex: 0 0 auto;
-  width: 2.15rem;
-  height: 2.15rem;
-  place-items: center;
-  border: 1px solid var(--line);
-  border-radius: .65rem;
-  color: var(--paper);
-  background: var(--ink);
-  font-size: .74rem;
-  font-weight: 800;
-  letter-spacing: .04em;
+  width: 2.25rem;
+  height: 2.25rem;
 }
 
 .site-nav ul {
@@ -1113,6 +1105,8 @@ button:focus-visible, a:focus-visible, summary:focus-visible {
 }
 
 @media (max-width: 35rem) {
+  .brand { gap: .5rem; font-size: .94rem; }
+  .brand-mark { width: 2rem; height: 2rem; }
   .about-layout { grid-template-columns: minmax(0, 1fr); }
   .profile-portrait { width: min(100% - .75rem, 14rem); }
   .hero-actions > .button { min-height: 48px; }
@@ -1121,6 +1115,13 @@ button:focus-visible, a:focus-visible, summary:focus-visible {
   .skill-icon { width: 2rem; height: 2rem; }
   .skill-card .tags li { padding: .24rem .4rem; }
   .section-heading:has(.skills-toggle) { margin-bottom: .75rem; }
+}
+
+@media (max-width: 25rem) {
+  .header-inner { gap: .35rem; }
+  .brand { font-size: clamp(.875rem, 3.95vw, .94rem); }
+  .menu-toggle { width: 44px; justify-content: center; padding: 0; }
+  .menu-toggle span { position: absolute; clip-path: inset(50%); }
 }
 
 @media (prefers-reduced-motion: reduce) {

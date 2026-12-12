@@ -5,7 +5,7 @@ import { fullName, portfolio } from './data/portfolio'
 import './styles.css'
 import './dark-mode.css'
 
-document.title = `${fullName} | ${portfolio.roles.join(' · ')}`
+document.title = [fullName, portfolio.roles[0]].filter(Boolean).join(' | ')
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
