@@ -287,7 +287,7 @@ export function App() {
                 className="skills-toggle"
                 aria-controls="skill-groups"
                 aria-expanded={allSkills}
-                onClick={() => setAllSkills(!allSkills)}
+                onClick={() => setAllSkills(expanded => !expanded)}
               >
                 {allSkills ? 'Show core skills' : 'Show all skills'}
                 <ChevronDown size={17} aria-hidden="true" />
@@ -295,7 +295,7 @@ export function App() {
             )
           }>
             {portfolio.skills.length === 0 && <p className="empty-state">Skill details coming soon.</p>}
-            <ul className="skill-grid" id="skill-groups">
+            <ul className="skill-grid" id="skill-groups" data-expanded={allSkills}>
               {portfolio.skills.map((group) => {
                 const Icon = skillIcons[group.id] ?? Layers3
                 return (
@@ -312,9 +312,16 @@ export function App() {
                   >
                     <span className="skill-icon"><Icon size={22} aria-hidden="true" /></span>
                     <h3>{group.title}</h3>
-                    {group.tools.length > 0 && (
-                      <TagList tags={allSkills ? group.tools.concat(group.moreTools ?? []) : group.tools} label={group.title} />
-                    )}
+                    <div className="skill-lists">
+                      {group.tools.length > 0 && <TagList tags={group.tools} label={group.title} />}
+                      {!!group.moreTools?.length && (
+                        <div className="skill-extras" inert={!allSkills} aria-hidden={!allSkills}>
+                          <div className="skill-extras-clip">
+                            <TagList tags={group.moreTools} label={`Additional ${group.title} skills`} />
+                          </div>
+                        </div>
+                      )}
+                    </div>
                   </li>
                 )
               })}

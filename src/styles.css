@@ -845,7 +845,41 @@ button:focus-visible, a:focus-visible, summary:focus-visible {
   letter-spacing: -.032em;
 }
 
-.skill-card .tags { grid-column: 1 / -1; }
+.skill-lists { grid-column: 1 / -1; min-width: 0; }
+
+.skill-extras { display: grid; grid-template-rows: 0fr; }
+.skill-grid[data-expanded="true"] .skill-extras { grid-template-rows: 1fr; }
+.skill-extras-clip { min-height: 0; overflow: clip; }
+.skill-extras .tags { padding-block-start: .35rem; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .skill-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: linear-gradient(110deg, transparent 41%, color-mix(in srgb, var(--accent) 22%, transparent) 50%, transparent 59%) 100% 0 / 300% 100% no-repeat;
+    transition: background-position 480ms ease-in-out;
+  }
+
+  .skill-grid[data-expanded="true"] .skill-card::after { background-position: 0 0; }
+  .skill-extras { transition: grid-template-rows 360ms cubic-bezier(.22,.7,.3,1); }
+  .skill-extras .tags li {
+    opacity: 0;
+    translate: 0 -.45rem;
+    transition-property: opacity, translate, transform, box-shadow, border-color, background-color, color;
+    transition-duration: 160ms;
+  }
+  .skill-grid[data-expanded="true"] .skill-extras li {
+    opacity: 1;
+    translate: 0 0;
+    transition-delay: var(--chip-delay, 30ms), var(--chip-delay, 30ms), 0s, 0s, 0s, 0s, 0s;
+  }
+  .skill-extras li:nth-child(2) { --chip-delay: 65ms; }
+  .skill-extras li:nth-child(3) { --chip-delay: 100ms; }
+  .skill-extras li:nth-child(n + 4) { --chip-delay: 135ms; }
+}
 
 .entry p, .entry-highlights, .empty-state {
   color: var(--muted);
