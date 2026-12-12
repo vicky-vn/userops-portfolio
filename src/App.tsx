@@ -1,5 +1,6 @@
 import { TagList } from './TagList'
 import {
+  Activity,
   ArrowUp,
   ChartNoAxesCombined,
   Cloud,
@@ -46,7 +47,8 @@ const navigation = [
 const skillIcons: Record<string, LucideIcon> = {
   'languages-frameworks': CodeXml,
   'apis-integrations': Plug2,
-  'databases-data-engineering': Database,
+  databases: Database,
+  'monitoring-userops': Activity,
   'cloud-devops': Cloud,
   'diagnostics-support': ScanSearch,
 }

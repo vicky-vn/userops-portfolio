@@ -59,6 +59,9 @@ export function ProfessionalExperience({ entries }: { entries: PortfolioEntry[] 
                   </span>
                 ) : entry.organization && <span className="experience-role-company">{entry.organization}</span>}
                 <strong>{entry.title}</strong>
+                {!!entry.tags?.length && (
+                  <span className="experience-role-skills">{entry.tags.slice(0, 2).join(' · ')}</span>
+                )}
               </span>
               <ArrowUpRight className="experience-role-open" size={18} aria-hidden="true" />
             </button>
