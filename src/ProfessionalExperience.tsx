@@ -72,6 +72,7 @@ export function ProfessionalExperience({ entries }: { entries: PortfolioEntry[] 
 
       <dialog
         className="experience-panel"
+        data-role-id={selected?.id}
         id={`${id}-details`}
         aria-labelledby={`${id}-title`}
         aria-describedby={selected?.description ? `${id}-description` : undefined}

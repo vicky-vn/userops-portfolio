@@ -178,6 +178,22 @@ html:has(.experience-panel[open]) { overflow: hidden; }
   line-height: 1.6;
 }
 
+.experience-panel[data-role-id="accenture-ai-userops"] .experience-description {
+  position: relative;
+  padding-inline-start: .85rem;
+}
+
+.experience-panel[data-role-id="accenture-ai-userops"] .experience-description::before {
+  content: '';
+  position: absolute;
+  inset-block: .2em;
+  inset-inline-start: 0;
+  width: 2px;
+  border-radius: 1px;
+  background: var(--accent);
+  transform-origin: top;
+}
+
 .experience-outcomes {
   display: grid;
   list-style: none;
@@ -237,7 +253,11 @@ html:has(.experience-panel[open]) { overflow: hidden; }
     animation: experience-panel-scan 800ms 130ms ease-out both;
   }
 
-  .experience-panel[open] .experience-description,
+  .experience-panel[open][data-role-id="accenture-ai-userops"] .experience-description::before {
+    animation: experience-accent-draw 250ms ease-out;
+  }
+
+  .experience-panel[open]:not([data-role-id="accenture-ai-userops"]) .experience-description,
   .experience-panel[open] .experience-outcomes li,
   .experience-panel[open] .experience-tools {
     animation: experience-readout-in 390ms var(--readout-delay, 100ms) cubic-bezier(.22,.7,.32,1) both;
@@ -248,6 +268,11 @@ html:has(.experience-panel[open]) { overflow: hidden; }
   .experience-outcomes li:nth-child(2) { --readout-delay: 320ms; }
   .experience-outcomes li:nth-child(n + 3) { --readout-delay: 390ms; }
   .experience-tools { --readout-delay: 450ms; }
+}
+
+@keyframes experience-accent-draw {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
 }
 
 @keyframes experience-overlay-in {
