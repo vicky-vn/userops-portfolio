@@ -20,3 +20,4 @@
 }
 
 [data-theme="dark"] .contact-icon img[src$="/github.svg"] { filter: invert(1); }
+[data-theme="dark"] .contact-icon img[src$="/credly.svg"] { filter: brightness(1.5); }

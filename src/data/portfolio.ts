@@ -236,6 +236,7 @@ export const portfolio: Portfolio = {
     links: [
       { label: 'LinkedIn', href: 'https://linkedin.com/in/vicky-vn', icon: 'contact/linkedin.svg' },
       { label: 'GitHub', href: 'https://github.com/vicky-vn', icon: 'contact/github.svg' },
+      { label: 'Credly', href: 'https://www.credly.com/users/vicky-vn', icon: 'contact/credly.svg' },
     ],
   },
 }

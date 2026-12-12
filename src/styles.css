@@ -934,6 +934,7 @@ button:focus-visible, a:focus-visible, summary:focus-visible {
   transition: transform 200ms ease, background 200ms ease, border-color 200ms ease;
 }
 .contact-icon img { display: block; }
+.contact-icon img[src$="/credly.svg"] { width: 34px; height: 34px; }
 .contact-icon:is(:hover, :focus-visible) { border-color: var(--edge); background: var(--inset); }
 
 @media (hover: hover) and (pointer: fine) {

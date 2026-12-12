@@ -1,4 +1,4 @@
-import { Award, Trophy } from 'lucide-react'
+import { Award, BadgeCheck } from 'lucide-react'
 import { CubeGallery } from './CubeGallery'
 import { publicFileUrl } from './data/portfolio'
 import type { PortfolioEntry } from './data/portfolio'
@@ -28,7 +28,7 @@ export function Certifications({ entries }: { entries: PortfolioEntry[] }) {
 
   return (
     <div className="certification-showcase">
-      <div className="certification-emblem" aria-hidden="true"><Trophy /></div>
+      <div className="certification-emblem" aria-hidden="true"><BadgeCheck /></div>
       <CubeGallery
         entries={entries}
         itemName="certification"
